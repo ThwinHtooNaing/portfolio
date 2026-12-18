@@ -1,0 +1,40 @@
+{
+  "id": "university-intranet",
+  "order": 40,
+  "featured": false,
+  "category": {
+    "en": "Course enrollment",
+    "ja": "履修登録",
+    "th": "ลงทะเบียนเรียน"
+  },
+  "cover": "campus",
+  "repository": "https://github.com/ThwinHtooNaing/intranet_backend",
+  "slug": "university-intranet",
+  "anchor": "intranet",
+  "name": "University Intranet",
+  "tags": ["Spring MVC", "JWT", "JUnit", "JPA"],
+  "summaries": {
+    "en": "A course enrollment API with authenticated access and paginated student records.",
+    "ja": "認証とページ分割に対応した大学の履修登録APIです。",
+    "th": "API ลงทะเบียนเรียนที่ตรวจสอบสิทธิ์และแบ่งหน้ารายชื่อนักศึกษา"
+  },
+  "stories": {
+    "en": {
+      "title": "Two ways to read an enrollment",
+      "problem": "Students need their own course list. Staff need the roster for a specific course offering. Returning every enrollment to answer either question would make both views harder to use.",
+      "decision": "I provided paginated queries scoped by student or course offering. The Spring MVC layer handles the request, the service applies the operation, and the repository supplies a page of results.",
+      "check": "Login tests cover correct credentials, an unknown user and an incorrect password. For enrollment queries I would check an empty roster, a partial final page and records belonging to another offering.",
+      "flows": [
+        [
+          "Read a roster",
+          [
+            ["Client", "Request one course offering and page number."],
+            ["API", "Authenticate the request and parse paging parameters."],
+            ["Repository", "Fetch the requested slice of enrollment data."],
+            ["Response", "Return the page of results to the caller."]
+          ]
+        ]
+      ]
+    }
+  }
+}

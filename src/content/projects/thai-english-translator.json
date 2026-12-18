@@ -1,0 +1,48 @@
+{
+  "id": "thai-english-translator",
+  "order": 50,
+  "featured": false,
+  "category": {
+    "en": "Natural language processing",
+    "ja": "自然言語処理",
+    "th": "การประมวลผลภาษา"
+  },
+  "cover": "translation",
+  "repository": "https://github.com/ThwinHtooNaing/Bayesian-Translation-Model-Simple",
+  "slug": "thai-english-translator",
+  "anchor": "translator",
+  "name": "Thai–English Translator",
+  "media": [
+    {
+      "type": "app",
+      "url": "https://bayesian-stastictical-thwin.streamlit.app/",
+      "embed": "https://bayesian-stastictical-thwin.streamlit.app/?embed=true"
+    }
+  ],
+  "tags": ["Python", "Streamlit", "Statistical NLP"],
+  "summaries": {
+    "en": "A statistical translation experiment that ranks sentence candidates using beam search.",
+    "ja": "ビームサーチで翻訳候補を比較する統計的機械翻訳の実験です。",
+    "th": "การทดลองแปลเชิงสถิติที่ใช้บีมเสิร์ชเพื่อจัดอันดับประโยค"
+  },
+  "stories": {
+    "en": {
+      "title": "Why keep several translations in play?",
+      "problem": "The locally most likely translation for one word can lead to an awkward sentence. I wanted to see how earlier words could influence the choice of the next one.",
+      "decision": "I trained a statistical model on paired Thai and English sentences. The decoder uses a bigram language model to score word pairs and beam search to keep a limited set of promising partial translations.",
+      "check": "A wider beam explores more alternatives and takes more work. Comparing a narrow and wide beam on the same ambiguous sentence can show when the extra candidates change the result.",
+      "flows": [
+        [
+          "Decode a sentence",
+          [
+            ["Input", "Start with a source sentence."],
+            ["Candidates", "Expand the current partial translations."],
+            ["Scoring", "Use word-pair probabilities to rank candidates."],
+            ["Beam", "Keep the best candidates and repeat until complete."],
+            ["Result", "Show the highest-ranked finished translation."]
+          ]
+        ]
+      ]
+    }
+  }
+}

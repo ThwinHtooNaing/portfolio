@@ -1,0 +1,41 @@
+---
+import type { Project } from '../content/schema.ts'
+import { dictionary, type Locale } from '../i18n/index.ts'
+import Icon from './Icon.astro'
+import MediaPreview from './MediaPreview.astro'
+interface Props {
+  project: Pick<Project, 'name' | 'media'>
+  locale: Locale
+  card?: boolean
+}
+const { project, locale, card = false } = Astro.props
+const t = dictionary(locale)
+const symbols = { youtube: 'play', gallery: 'photos', app: 'app' } as const
+const labels = { youtube: t.demo, app: t.preview, gallery: t.gallery }
+---
+
+{project.media?.map((media) => {
+  const label = labels[media.type]
+  const title = project.name + ' · ' + label
+  const url = media.type === 'gallery' ? '/assets/' + media.shots[0][0] + '.webp' : media.url
+  return card ? (
+    <Fragment>
+      <a class="launch" href={url} aria-label={label + ' · ' + project.name} aria-haspopup="dialog">
+        <Icon name={symbols[media.type]} /> {label}
+      </a>
+      <dialog class="preview" aria-label={title}>
+        <div class="previewHead">
+          <strong>{title}</strong>
+          <form method="dialog">
+            <button aria-label={t.close} autofocus>
+              <Icon name="close" />
+            </button>
+          </form>
+        </div>
+        <MediaPreview {media} {locale} {title} {card} />
+      </dialog>
+    </Fragment>
+  ) : (
+    <MediaPreview {media} {locale} {title} {card} />
+  )
+})}

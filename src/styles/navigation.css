@@ -1,0 +1,220 @@
+.skip {
+  position: fixed;
+  left: 10px;
+  top: -100px;
+  z-index: var(--layer-skip);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px;
+}
+.skip:focus {
+  top: 10px;
+}
+#top {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  height: var(--bar);
+  color: var(--ink);
+  isolation: isolate;
+}
+.overlay {
+  margin-bottom: calc(-1 * var(--bar));
+  color: var(--hero-ink);
+}
+.overlay:not(.scrolled) nav {
+  transform: translateY(clamp(4px, 1vw, 18px));
+}
+.siteHeader:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: var(--paper);
+  border-bottom: var(--border);
+  box-shadow: 0 5px 24px var(--shadow);
+}
+.siteHeader.scrolled:before {
+  opacity: 1;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .siteHeader:before,
+  .siteHeader .popup {
+    background: color-mix(in srgb, var(--paper) 84%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+  .siteHeader .popup {
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+  }
+}
+.mobile .popup {
+  width: min(280px, 88vw);
+  padding: 10px;
+}
+.mobile .mobileGit {
+  border-top: var(--border);
+  margin-top: 5px;
+  padding-top: 10px;
+}
+.siteHeader summary,
+.siteHeader .git {
+  border-radius: 50%;
+}
+.siteHeader :is(summary, .git):hover {
+  background-color: var(--glass);
+}
+
+header nav,
+.navlinks,
+.tools,
+.actions,
+.foot,
+.sectionHead,
+.contact,
+.galleryControls,
+.choices {
+  display: flex;
+  align-items: center;
+}
+header nav {
+  height: var(--bar);
+  gap: clamp(26px, 4.5vw, 76px);
+}
+.brand,
+.foot .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: var(--target);
+  white-space: nowrap;
+  font-size: clamp(1.9rem, 3.4vw, 2.12rem);
+  font-weight: 850;
+  letter-spacing: -0.085em;
+  line-height: 1.2;
+  padding-bottom: 5px;
+}
+.brand span,
+h1 span {
+  color: var(--dot);
+}
+.navlinks {
+  gap: clamp(18px, 2.4vw, 42px);
+}
+.navlinks a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--target);
+  min-width: var(--target);
+  font-size: 0.97rem;
+  font-weight: 650;
+}
+.navlinks a:after {
+  position: absolute;
+  content: '';
+  bottom: 4px;
+  height: 3px;
+  left: 8%;
+  right: 8%;
+  background: var(--dot);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.navlinks a:is(:hover, :focus-visible, [aria-current]):after {
+  transform: scaleX(1);
+}
+.tools {
+  margin-inline-start: auto;
+  gap: 7px;
+}
+.tools .git,
+summary {
+  min-width: var(--target);
+  gap: 7px;
+}
+summary {
+  list-style: none;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.tools .chevron {
+  width: 14px;
+}
+details {
+  position: relative;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--ink);
+  border: 1px solid #ffffff45;
+}
+.theme .icon {
+  grid-area: 1/1;
+}
+.theme .moon {
+  opacity: var(--night);
+}
+.theme .sun {
+  opacity: var(--day);
+}
+.theme .moon,
+[data-theme='dark'] .theme .sun {
+  transform: rotate(-75deg) scale(0.45);
+}
+[data-theme='dark'] .theme .moon {
+  transform: none;
+}
+.mobile {
+  display: none;
+}
+.popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: var(--layer-menu);
+  display: grid;
+  width: max-content;
+  min-width: 155px;
+  max-width: min(88vw, 24rem);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 13px 40px #10082224;
+  padding: 7px;
+}
+.popup :is(a, button) {
+  justify-content: space-between;
+  font-weight: 620;
+  padding: 6px 13px;
+  white-space: normal;
+  border-radius: var(--radius-sm);
+}
+.popup :is(a, button):hover,
+.popup [aria-current],
+.popup [aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--brand);
+}
+.popup [aria-current]:after,
+.popup [aria-pressed='true']:after {
+  content: '✓';
+}

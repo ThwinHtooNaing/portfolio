@@ -1,0 +1,76 @@
+---
+import { dictionary, href, languages, locales } from '../i18n/index.ts'
+import { github } from '../content/site.ts'
+import type { Route } from '../routes.ts'
+import Icon from './Icon.astro'
+import Navigation from './Navigation.astro'
+import Brand from './Brand.astro'
+interface Props {
+  route: Route
+}
+const { route } = Astro.props
+const { locale, slug } = route
+const t = dictionary(locale)
+const modes = ['system', 'light', 'dark'] as const
+---
+
+<a class="skip" href="#main">
+  {t.skip}
+</a>
+<span id="top" aria-hidden="true"></span>
+<header class:list={['siteHeader', { overlay: !slug }]}>
+  <nav class="wrap" aria-label={t.menu}>
+    <Brand locale={locale} />
+    <div class="navlinks">
+      <Navigation route={route} />
+    </div>
+    <div class="tools">
+      <a class="git" href={github} aria-label="GitHub">
+        <Icon name="github" />
+      </a>
+      <details>
+        <summary aria-label={t.language + ' · ' + languages[locale].name}>
+          <Icon name="globe" />
+          <b>{locale.toUpperCase()}</b>
+          <Icon name="chevron" />
+        </summary>
+        <div class="popup">
+          {locales.map((lang) => (
+            <a
+              lang={lang}
+              href={href(lang, slug)}
+              data-lang={lang}
+              aria-current={locale === lang ? 'page' : undefined}
+            >
+              {languages[lang].name}
+            </a>
+          ))}
+        </div>
+      </details>
+      <details>
+        <summary class="theme" aria-label={t.theme}>
+          <Icon name="sun" />
+          <Icon name="moon" />
+        </summary>
+        <div class="popup">
+          {modes.map((mode) => (
+            <button type="button" data-mode={mode}>
+              {t[mode]}
+            </button>
+          ))}
+        </div>
+      </details>
+      <details class="mobile">
+        <summary aria-expanded="false" aria-label={t.menu}>
+          <Icon name="menu" />
+        </summary>
+        <div class="popup">
+          <Navigation route={route} />
+          <a class="mobileGit" href={github}>
+            GitHub <Icon name="github" />
+          </a>
+        </div>
+      </details>
+    </div>
+  </nav>
+</header>

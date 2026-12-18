@@ -1,0 +1,40 @@
+---
+import { dictionary, type Locale } from '../i18n/index.ts'
+import { github, linkedin, owner } from '../content/site.ts'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const t = dictionary(locale)
+---
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>{t.contactTitle}</h2>
+        <p>{t.contactText}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href={linkedin}>
+          LinkedIn <Icon name="external" />
+        </a>
+        <a class="btn secondary" href={github}>
+          <Icon name="github" /> GitHub
+        </a>
+      </div>
+    </div>
+    <div class="foot">
+      <Brand locale={locale} />
+      <span>
+        © {new Date().getFullYear()} {owner}
+      </span>
+      <a href="#top">
+        {t.top} <Icon name="up" />
+      </a>
+    </div>
+  </div>
+  <span class="pageEnd" aria-hidden="true"></span>
+</footer>

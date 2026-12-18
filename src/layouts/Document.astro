@@ -1,0 +1,42 @@
+---
+import Favicon from '../components/Favicon.astro'
+import { languages, defaultLocale, type Locale } from '../i18n/index.ts'
+interface Props {
+  locale?: Locale
+}
+const { locale = defaultLocale } = Astro.props
+---
+
+<!doctype html>
+<html lang={locale} dir={languages[locale].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <slot name="head" />
+    <Favicon />
+    <script is:inline data-theme-init>
+      {
+        let mode = 'system'
+        try {
+          const pref = localStorage.getItem('portfolio-theme')
+          if (pref === 'light' || pref === 'dark') mode = pref
+        } catch {
+          /* Storage may be disabled. */
+        }
+        const root = document.documentElement
+        root.dataset.mode = mode
+        root.dataset.theme =
+          mode === 'system'
+            ? matchMedia('(prefers-color-scheme:dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode
+      }
+    </script>
+    <link rel="stylesheet" href="/portfolio.css" />
+    <slot name="scripts" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

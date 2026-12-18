@@ -1,0 +1,62 @@
+---
+import type { Story } from '../content/schema.ts'
+import { dictionary, languages, type Locale } from '../i18n/index.ts'
+import Icon from './Icon.astro'
+import Walkthrough from './Walkthrough.astro'
+interface Props {
+  story: Story
+  locale: Locale
+  hidden: boolean
+}
+const { story, locale, hidden } = Astro.props
+const t = dictionary(locale)
+---
+
+<div class="story" data-story={locale} lang={locale} hidden={hidden} dir={languages[locale].dir}>
+  <h2>{story.title}</h2>
+  <h3>{t.headings.problem}</h3>
+  <p>{story.problem}</p>
+  <h3>{t.headings.decision}</h3>
+  <p>{story.decision}</p>
+  {(['features', 'architecture', 'relationships'] as const).map((key) => {
+    const rows = story[key]
+    if (!rows) return null
+    return key === 'architecture' ? (
+      <section class="architecture">
+        <h3>{t[key]}</h3>
+        <ol>
+          {rows.map(([label, detail], index) => (
+            <li>
+              {index > 0 && <Icon name="arrow" />}
+              <strong>{label}</strong>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ) : (
+      <Fragment>
+        <h3>{t[key]}</h3>
+        <dl class="studyNotes">
+          {rows.map(([term, text]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Fragment>
+    )
+  })}
+  <Walkthrough {locale} flows={story.flows} />
+  {story.challenges && (
+    <Fragment>
+      <h3>{t.challenges}</h3>
+      {story.challenges.map((text) => (
+        <p>{text}</p>
+      ))}
+    </Fragment>
+  )}
+  <h3>{story.challenges ? t.lessons : t.headings.testing}</h3>
+  <p>{story.check}</p>
+</div>

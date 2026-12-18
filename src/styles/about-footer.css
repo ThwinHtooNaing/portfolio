@@ -1,0 +1,55 @@
+.about,
+.studyHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 8%;
+  align-items: center;
+}
+.about {
+  padding: 5rem 0;
+  border-top: var(--border);
+}
+.about p {
+  margin: 1rem 0;
+  line-height: var(--reading-line);
+}
+dl > div {
+  padding: 14px 0;
+  border-bottom: var(--border);
+}
+dt {
+  font-weight: 750;
+}
+dd {
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+footer {
+  position: relative;
+  background: var(--soft);
+}
+.pageEnd {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.contact {
+  padding-block: 4rem;
+}
+.contact p {
+  margin-top: 0.8rem;
+}
+.contact .actions {
+  margin: 0;
+}
+.foot {
+  gap: 25px;
+  border-top: var(--border);
+  padding: 25px 0;
+  font-size: 0.85rem;
+}
+.foot a:last-child {
+  margin-inline-start: auto;
+}

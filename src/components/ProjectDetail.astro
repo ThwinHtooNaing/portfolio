@@ -1,0 +1,78 @@
+---
+import {
+  dictionary,
+  defaultLocale,
+  locales,
+  languages,
+  localize,
+  type Locale,
+} from '../i18n/index.ts'
+import type { Project } from '../content/schema.ts'
+import { artwork } from '../ui/art.ts'
+import Icon from './Icon.astro'
+import Story from './Story.astro'
+import ProjectMedia from './ProjectMedia.astro'
+import ProjectNavigation from './ProjectNavigation.astro'
+import Technologies from './Technologies.astro'
+interface Props {
+  projects: Project[]
+  project: Project
+  locale: Locale
+}
+const { project, projects, locale } = Astro.props
+const t = dictionary(locale)
+const selected = project.stories[locale] ? locale : defaultLocale
+const available = locales.filter((lang) => project.stories[lang])
+---
+
+<article class="wrap study">
+  <div class="studyHead">
+    <div>
+      <span class="label">
+        {t.detail} · {localize(project.category, locale)}
+      </span>
+      <h1 lang="en">{project.name}</h1>
+      <p>{localize(project.summaries, locale)}</p>
+      <Technologies items={project.tags} />
+      {project.repository && (
+        <div class="actions">
+          <a class="btn" href={project.repository}>
+            <Icon name="github" /> {t.source}
+          </a>
+        </div>
+      )}
+    </div>
+    <div class="projectMedia">
+      {project.media?.length ? (
+        <ProjectMedia {project} {locale} />
+      ) : (
+        <Fragment set:html={artwork(project.cover)} />
+      )}
+    </div>
+  </div>
+  <div class="column">
+    {locale !== selected && <p class="notice">{t.fallback}</p>}
+    {available.length > 1 && (
+      <div class="choices langchoice">
+        <strong>{t.story}</strong>
+        {available.map((lang) => (
+          <button type="button" data-article={lang} lang={lang} aria-pressed={lang === selected}>
+            {languages[lang].name}
+          </button>
+        ))}
+      </div>
+    )}
+    {available.map((lang) => (
+      <Story locale={lang} story={localize(project.stories, lang)} hidden={lang !== selected} />
+    ))}
+    {Boolean(project.articles?.length) && (
+      <Fragment>
+        <h2>{t.notes}</h2>
+        {project.articles?.map((article) => (
+          <a href={article.url}>{article.title}</a>
+        ))}
+      </Fragment>
+    )}
+    <ProjectNavigation {projects} {locale} id={project.id} />
+  </div>
+</article>

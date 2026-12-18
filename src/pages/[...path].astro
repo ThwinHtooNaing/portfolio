@@ -1,20 +1,57 @@
 ---
 import '@fontsource-variable/plus-jakarta-sans'
-import { page, routes, type Route } from '../render.ts'
-export function getStaticPaths(){
- return routes.map(route=>({params:{path:route.path||undefined},props:{route}}))
+import Document from '../layouts/Document.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import Home from '../components/Home.astro'
+import ProjectCard from '../components/ProjectCard.astro'
+import ProjectDetail from '../components/ProjectDetail.astro'
+import SEOHead from '../components/SEOHead.astro'
+import { dictionary } from '../i18n/index.ts'
+import { loadProjects } from '../content/projects.ts'
+import type { Project } from '../content/schema.ts'
+import { routesFor, type Route } from '../routes.ts'
+import { metadata } from '../seo.ts'
+
+export async function getStaticPaths() {
+  const projects = await loadProjects()
+  return routesFor(projects).map((route) => ({
+    params: { path: route.path || undefined },
+    props: { route, projects },
+  }))
 }
-interface Props { route: Route }
-const {route}=Astro.props
-const {head,body}=page(route)
+interface Props {
+  route: Route
+  projects: Project[]
+}
+const { route, projects } = Astro.props
+const { locale, project, slug } = route
+const t = dictionary(locale)
 ---
-<!doctype html>
-<html lang={route.locale}>
- <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <Fragment set:html={head}/>
-  {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
- </head>
- <body><Fragment set:html={body}/></body>
-</html>
+
+<Document {locale}>
+  <SEOHead slot="head" meta={metadata(route, projects)} />
+  <Fragment slot="scripts">
+    <script src="/interactions.js" is:inline defer></script>
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+  </Fragment>
+  <Header {route} />
+  <main id="main">
+    {project ? (
+      <ProjectDetail {project} {projects} {locale} />
+    ) : slug === 'projects' ? (
+      <section id="projects" class="wrap listing">
+        <h1>{t.all}</h1>
+        <p>{t.allIntro(projects.length)}</p>
+        <div class="grid">
+          {projects.map((item) => (
+            <ProjectCard project={item} {locale} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <Home {locale} {projects} />
+    )}
+  </main>
+  <Footer {locale} />
+</Document>

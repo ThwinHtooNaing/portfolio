@@ -1,0 +1,26 @@
+---
+import { origin } from '../content/site.ts'
+import type { metadata } from '../seo.ts'
+interface Props {
+  meta: ReturnType<typeof metadata>
+}
+const { meta } = Astro.props
+---
+
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+<meta name="theme-color" content="#bcbafb" />
+<link rel="canonical" href={meta.canonical} />
+{meta.alternates.length ? (
+  meta.alternates.map(({ lang, url }) => <link rel="alternate" hreflang={lang} href={url} />)
+) : (
+  <meta name="robots" content="noindex,follow" />
+)}
+<meta property="og:title" content={meta.socialTitle} />
+<meta property="og:description" content={meta.description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={meta.canonical} />
+<meta property="og:image" content={origin + '/share.jpg'} />
+<meta property="og:image:alt" content={meta.shareAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" is:inline set:html={meta.structuredData}></script>

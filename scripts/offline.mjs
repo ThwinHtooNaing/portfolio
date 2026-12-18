@@ -1,13 +1,15 @@
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { page, routes, sitemap } from '../src/render.ts'
-const destination='offline'
-cpSync('public',destination,{recursive:true})
-for(const route of routes){
- const dir=join(destination,route.path)
- mkdirSync(dir,{recursive:true})
- const {head,body}=page(route,true)
- writeFileSync(join(dir,'index.html'),`<!doctype html><html lang="${route.locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${body}</body></html>`)
+import { html, prepare, readOutput, routes } from './output.mjs'
+
+await prepare(process.argv.includes('--snapshot'))
+const destination = 'offline'
+cpSync('public', destination, { recursive: true })
+for (const route of routes) {
+  const dir = join(destination, route.path)
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(join(dir, 'index.html'), html(route, true))
 }
-writeFileSync(join(destination,'sitemap.xml'),sitemap())
-console.log('Built '+routes.length+' local pages. Open offline/index.html.')
+for (const file of ['interactions.js', 'portfolio.css', 'sitemap.xml'])
+  writeFileSync(join(destination, file), readOutput(file))
+console.log('Built ' + routes.length + ' local pages. Open offline/index.html.')

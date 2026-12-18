@@ -1,0 +1,8 @@
+---
+import { loadProjects } from '../../src/content/projects.ts'
+import ProjectMedia from '../../src/components/ProjectMedia.astro'
+const projects = await loadProjects()
+const project = { ...projects[0], media: projects.flatMap((item) => item.media ?? []) }
+---
+
+<ProjectMedia {project} locale="en" card />

@@ -1,0 +1,60 @@
+---
+import type { Project } from '../content/schema.ts'
+import { featuredProjects } from '../content/catalog.ts'
+import { skillSets } from '../content/site.ts'
+import { dictionary, href, type Locale } from '../i18n/index.ts'
+import { shine } from '../ui/art.ts'
+import Technologies from './Technologies.astro'
+import HeroSection from './HeroSection.astro'
+import Icon from './Icon.astro'
+import ProjectCard from './ProjectCard.astro'
+interface Props {
+  locale: Locale
+  projects: Project[]
+}
+const { locale, projects } = Astro.props
+const t = dictionary(locale)
+const otherProjects = projects.filter((project) => !project.featured)
+---
+
+<HeroSection locale={locale} />
+<section id="projects" class="wrap selected">
+  <div class="sectionHead">
+    <h2>
+      <Fragment set:html={shine} />
+      {t.featured}
+    </h2>
+    <a class="textlink" href={href(locale, 'projects')}>
+      {t.all} <Icon name="arrow" />
+    </a>
+  </div>
+  <div class="grid">
+    {featuredProjects(projects).map((project) => (
+      <ProjectCard {project} {locale} variant="featured" />
+    ))}
+  </div>
+  {otherProjects.length > 0 && (
+    <div class="moreWork">
+      {otherProjects.map((project) => (
+        <ProjectCard {project} {locale} variant="compact" />
+      ))}
+    </div>
+  )}
+</section>
+<section class="about wrap" id="about">
+  <div>
+    <h2>{t.aboutTitle}</h2>
+    <p>{t.aboutText}</p>
+    <p>{t.aboutMore}</p>
+  </div>
+  <dl id="skills">
+    {skillSets.map((items, index) => (
+      <div>
+        <dt>{t.skills[index]}</dt>
+        <dd>
+          <Technologies {items} skills />
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

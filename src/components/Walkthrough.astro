@@ -1,0 +1,68 @@
+---
+import type { Story } from '../content/schema.ts'
+import { dictionary, type Locale } from '../i18n/index.ts'
+import Icon from './Icon.astro'
+interface Props {
+  locale: Locale
+  flows: Story['flows']
+}
+const { locale, flows } = Astro.props
+const t = dictionary(locale)
+---
+
+<section class="flow">
+  <h3>{t.walk}</h3>
+  <div class="choices">
+    {flows.map(([name], index) => (
+      <button type="button" aria-pressed={index === 0} data-flow={index}>
+        {name}
+      </button>
+    ))}
+  </div>
+  {flows.map(([name, nodes], index) => (
+    <div class="diagram" hidden={index !== 0}>
+      <ol aria-label={name}>
+        {nodes.map(([node, description], step) => (
+          <li>
+            <button
+              type="button"
+              aria-pressed={step === 0}
+              data-step={step}
+              data-desc={description}
+            >
+              <span>{String(step + 1).padStart(2, '0')}</span>
+              {node}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p aria-live="polite">{nodes[0][1]}</p>
+      {nodes.map(
+        ([label, , example], step) =>
+          example === 'seats' && (
+            <fieldset class="seatExample" data-example={step} hidden={step !== 0}>
+              <legend>{label}</legend>
+              {['A1', 'A2', 'A3', 'A4'].map((seat) => (
+                <label>
+                  <input type="checkbox" disabled={seat === 'A2'} />
+                  <span>{seat}</span>
+                </label>
+              ))}
+            </fieldset>
+          ),
+      )}
+      <button class="textlink" type="button" data-next>
+        {t.next} <Icon name="arrow" />
+      </button>
+      <noscript>
+        <ol>
+          {nodes.map(([node, description]) => (
+            <li>
+              {node} — {description}
+            </li>
+          ))}
+        </ol>
+      </noscript>
+    </div>
+  ))}
+</section>

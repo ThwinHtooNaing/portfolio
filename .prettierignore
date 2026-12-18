@@ -1,0 +1,9 @@
+node_modules
+dist
+offline
+.astro
+.github/modernize
+.vercel
+public
+package-lock.json
+scripts/*.br

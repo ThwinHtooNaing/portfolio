@@ -1,0 +1,424 @@
+@property --twilight {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Surfaces reach middle grey together. Ink deepens, then changes polarity
+    at that midpoint instead of fading through the background color. */
+  :root {
+    --ui: 420ms;
+    --landscape: 800ms;
+    --ink-ease: linear(0, -0.16 25%, -0.7 43%, -2.85 50%, 3.85 50%, 1.7 57%, 1.16 75%, 1);
+    --page-ease: cubic-bezier(0.42, 0, 0.58, 0.8);
+    --surface-ease: cubic-bezier(0.42, 0, 0.58, 0.71);
+    --inverse-ease: cubic-bezier(0.42, 0.28, 0.58, 1);
+  }
+  :root[data-theme='dark'] {
+    --page-ease: cubic-bezier(0.42, 0.2, 0.58, 1);
+    --surface-ease: cubic-bezier(0.42, 0.29, 0.58, 1);
+    --inverse-ease: cubic-bezier(0.42, 0, 0.58, 0.72);
+  }
+  .brand span,
+  h1 span,
+  .shine,
+  .theme,
+  .popup,
+  .btn,
+  .textlink,
+  .card,
+  .projectNav a,
+  .projectNav strong,
+  .moreWork .launch,
+  .label,
+  .tags li,
+  dd,
+  .cardCopy p,
+  .about p,
+  .contact p,
+  .foot > span,
+  .foot a:last-child,
+  .studyHead p,
+  .listing > p,
+  .column button,
+  .column p,
+  .architecture strong,
+  .app small {
+    transition:
+      background-color var(--ui) var(--surface-ease),
+      color var(--ui) var(--ink-ease),
+      border-color var(--ui),
+      transform var(--motion-fast),
+      box-shadow var(--ui);
+  }
+  .architecture li,
+  .about,
+  dl > div,
+  footer,
+  .foot,
+  .studyHead,
+  .flow,
+  .full img,
+  .embed iframe,
+  .moreWork article,
+  .projectNav {
+    transition:
+      background-color var(--ui) var(--surface-ease),
+      border-color var(--ui);
+  }
+  .art svg,
+  .art img,
+  .textlink .icon,
+  .navlinks a:after {
+    transition:
+      transform var(--motion-fast),
+      background-color var(--ui);
+  }
+  .popup :is(button, a) {
+    transition:
+      background-color var(--motion-fast),
+      color var(--motion-fast);
+  }
+  body {
+    transition:
+      background-color var(--ui) var(--page-ease),
+      color var(--ui) var(--ink-ease);
+  }
+  .btn:not(.secondary),
+  .column button[aria-pressed='true'] {
+    --surface-ease: var(--inverse-ease);
+  }
+  .diagram li button[aria-pressed='true'] {
+    --surface-ease: cubic-bezier(0.42, 0.46, 0.58, 1);
+  }
+  [data-theme='dark'] .diagram li button[aria-pressed='true'] {
+    --surface-ease: cubic-bezier(0.42, 0, 0.58, 0.54);
+  }
+  .hero,
+  .overlay,
+  .bio {
+    transition:
+      color var(--ui) var(--ink-ease) 190ms,
+      background-color var(--landscape) ease-in-out;
+  }
+  .overlay .brand span,
+  .intro h1 span {
+    transition-delay: 190ms;
+  }
+  /* A brief band of twilight evens out the different sky tones behind the
+    text. Both black and white have at least 4.5:1 contrast on #746eae. */
+  .hero:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      linear-gradient(#746eae 16%, transparent 30%),
+      linear-gradient(90deg, #746eae 53%, transparent 67%);
+    mask-image: linear-gradient(#000 66%, transparent 82%);
+    --twilight: var(--night);
+    opacity: min(calc(2 * var(--twilight)), calc(2 - 2 * var(--twilight)));
+    transition: --twilight var(--landscape) ease-in-out;
+  }
+  @media (max-width: 920px) {
+    .hero:after {
+      background: #746eae;
+      mask-image: none;
+    }
+    .tools .theme {
+      transition: none;
+    }
+  }
+  .theme .icon {
+    transition:
+      opacity var(--motion-fast),
+      transform 480ms cubic-bezier(0.3, 1.6, 0.52, 1);
+  }
+  .hero:before,
+  .sky:after,
+  .scene > .day,
+  .scene > .night {
+    transition: opacity var(--landscape) ease-in-out;
+  }
+  .scene > :where([fill^='var']:not(.night)),
+  .signals g,
+  .developer [fill^='var'],
+  .scene stop {
+    transition:
+      fill var(--landscape) ease-in-out,
+      stroke var(--landscape) ease-in-out,
+      stop-color var(--landscape) ease-in-out;
+  }
+  .scene .shore {
+    transition: fill var(--ui) var(--page-ease);
+  }
+  .scene .sun,
+  .scene .moon {
+    transition:
+      transform var(--landscape) cubic-bezier(0.4, 0, 0.25, 1),
+      opacity 640ms ease-in 150ms;
+  }
+  [data-theme='dark'] .scene .sun {
+    transform: translate(-40px, 145px);
+  }
+  [data-theme='light'] .scene .moon {
+    transform: translate(44px, 220px);
+  }
+  [data-theme='dark'] .scene .sun,
+  [data-theme='light'] .scene .moon {
+    transition-delay: 0s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.25, 1), ease-out;
+  }
+  [data-theme='dark'] .scene :is(.twinkles, .fireflies) {
+    transition: opacity 720ms ease-out 160ms;
+  }
+  .head,
+  .cup {
+    transition: transform var(--motion-fast);
+  }
+  .scene .clouds,
+  .scene .signals {
+    transition:
+      transform var(--motion-fast),
+      fill var(--landscape) ease-in-out,
+      stroke var(--landscape) ease-in-out;
+  }
+  .siteHeader:before {
+    transition:
+      opacity 260ms,
+      background-color var(--ui) var(--page-ease),
+      box-shadow var(--ui),
+      border-color var(--ui);
+  }
+  .siteHeader:not(.overlay),
+  .siteHeader.scrolled {
+    transition: color var(--ui) var(--ink-ease);
+  }
+  header nav,
+  .navlinks a,
+  .siteHeader summary,
+  .siteHeader .git,
+  .navlinks a:after {
+    transition:
+      transform var(--motion-fast) cubic-bezier(0.2, 1.55, 0.45, 1),
+      background-color var(--ui);
+  }
+  @media (hover: hover) {
+    .navlinks a:hover,
+    .siteHeader :is(summary, .git):hover {
+      transform: translateY(-2px);
+    }
+  }
+  details[open] > .popup {
+    animation: enter 0.22s ease-out;
+  }
+  .btn:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px #211b4528;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .card:is(:hover, :focus-within) {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px var(--shadow);
+  }
+  .card:is(:hover, :focus-within) .art svg {
+    transform: scale(1.055);
+  }
+  .card:is(:hover, :focus-within) .art img {
+    transform: rotate(-2deg) scale(1.04);
+  }
+  .card:is(:hover, :focus-within) .textlink .arrow,
+  .textlink:hover .arrow {
+    transform: translateX(5px);
+  }
+  .projectMedia .clapper,
+  .card:is(:hover, :focus-within) .clapper,
+  .moreWork article:is(:hover, :focus-within) .clapper {
+    animation: slate 1.15s ease-in-out;
+  }
+  @keyframes slate {
+    32% {
+      transform: rotate(-16deg);
+    }
+    52%,
+    58% {
+      transform: rotate(0);
+    }
+    78% {
+      transform: rotate(-12deg);
+    }
+  }
+  .admission {
+    transition: transform 420ms cubic-bezier(0.25, 1.5, 0.5, 1);
+  }
+  .art-cinema:hover .admission,
+  .projectNav a:is(:hover, :focus-visible) .admission {
+    transform: translateY(-7px);
+  }
+  .projectNav .icon,
+  .launch .icon {
+    transition: transform var(--motion-fast) cubic-bezier(0.2, 1.5, 0.5, 1);
+  }
+  .prevProject:is(:hover, :focus-visible) .icon {
+    transform: translateX(-4px);
+  }
+  .nextProject:is(:hover, :focus-visible) .icon {
+    transform: translateX(4px);
+  }
+  .launch:is(:hover, :focus-visible) .icon {
+    transform: scale(1.12) rotate(-6deg);
+  }
+  @media (hover: hover) {
+    :is(.skills, .tags) li:hover img {
+      animation: techBounce 450ms ease-out;
+    }
+  }
+  @keyframes techBounce {
+    35% {
+      transform: translateY(-3px) rotate(-9deg) scale(1.08);
+    }
+    70% {
+      transform: rotate(4deg);
+    }
+  }
+  .diagram li button[aria-pressed='true'] {
+    animation: pop 0.34s;
+  }
+  .head {
+    transform-origin: 1102px 307px;
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .clouds {
+    transform: translateX(var(--drift, 0px));
+  }
+  .signals {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+  }
+  .packet {
+    animation: flow 3.2s ease-out 1 forwards;
+  }
+  .hero:is(:focus-within, :hover) .packet {
+    animation: replay 2.7s ease-out 1 forwards;
+  }
+  @media (hover: hover) {
+    /* Let the pointer reach the cup through the empty side of the intro. */
+    .intro {
+      pointer-events: none;
+    }
+    .intro > * {
+      pointer-events: auto;
+    }
+    /* Keep the hover target fixed while the cup moves. */
+    .coffee rect {
+      pointer-events: all;
+    }
+    .cup {
+      transform-origin: 1210px 473px;
+    }
+    .coffee:hover .cup {
+      transform: translateY(-2px) rotate(-3deg);
+    }
+  }
+  .steam path {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: steam 4.8s linear -0.6s infinite;
+  }
+  .steam path:nth-child(2) {
+    animation-delay: -2.2s;
+    --drift-x: 6px;
+  }
+  .steam path:nth-child(3) {
+    animation-delay: -3.8s;
+    --drift-x: 3px;
+  }
+  .eye {
+    transform-origin: 1058px 269px;
+    animation: blink 3.9s 1;
+  }
+  [data-theme='dark'] .fireflies use {
+    animation: glimmer 2s 2;
+  }
+  .fireflies use:nth-child(even) {
+    animation-delay: -1s;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -725;
+    }
+  }
+  @keyframes replay {
+    to {
+      stroke-dashoffset: -725;
+    }
+  }
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scaleY(0.28) skewX(6deg);
+    }
+    22% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.9;
+      transform: translateY(-4px) scaleY(0.85) skewX(-4deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--drift-x, -5px), -25px) scaleY(1.25) skewX(5deg);
+    }
+  }
+  @keyframes blink {
+    48%,
+    54% {
+      transform: scaleY(1);
+    }
+    51% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes glimmer {
+    50% {
+      opacity: 0.28;
+    }
+  }
+  @keyframes pop {
+    60% {
+      transform: scale(1.045);
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel transitions already in flight when the preference changes. */
+  *,
+  *::before,
+  *::after {
+    transition: none;
+    animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.hero[data-paused] .steam path {
+  animation-play-state: paused;
+}

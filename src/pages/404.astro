@@ -1,5 +1,37 @@
-<!doctype html>
-<html lang="en">
- <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>Page not found | Thwin Htoo Naing</title><link rel="stylesheet" href="/portfolio.css"/></head>
- <body><main class="wrap listing"><p>404</p><h1>Page not found</h1><a class="btn" href="/">Back to the homepage</a></main></body>
-</html>
+---
+import { tabTitle } from '../content/site.ts'
+import Document from '../layouts/Document.astro'
+import { dictionary, locales, languages, href } from '../i18n/index.ts'
+const { errors } = dictionary()
+const messages = locales.map((locale) => ({
+  locale,
+  href: href(locale),
+  dir: languages[locale].dir,
+  ...dictionary(locale).errors,
+}))
+---
+
+<Document>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <title>{tabTitle(errors.notFound)}</title>
+  </Fragment>
+  <main class="wrap listing">
+    <p>404</p>
+    <h1>{errors.notFound}</h1>
+    <a class="btn" href="/">
+      {errors.backHome}
+    </a>
+  </main>
+  <script is:inline define:vars={{ messages }}>
+    const match = messages.find((item) => item.locale === location.pathname.split('/')[1])
+    if (match) {
+      document.documentElement.lang = match.locale
+      document.documentElement.dir = match.dir
+      document.querySelector('h1').textContent = match.notFound
+      const link = document.querySelector('main a')
+      link.textContent = match.backHome
+      link.href = match.href
+    }
+  </script>
+</Document>

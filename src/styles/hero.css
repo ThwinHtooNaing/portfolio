@@ -1,0 +1,64 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(555px, 43.056vw);
+  padding-block: 110px;
+  color: var(--hero-ink);
+  background: var(--sky);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+/* Use the SVG's natural ratio. Crop the outer scenery on narrow screens. */
+.scene {
+  position: absolute;
+  width: max(100%, 1170px);
+  max-width: none;
+  height: auto;
+  bottom: 0;
+  right: min(0px, calc(40% - 468px));
+  mask-image: linear-gradient(transparent, #000 12%);
+}
+#steam stop {
+  stop-color: var(--steam);
+}
+.day {
+  opacity: var(--day);
+}
+.night {
+  opacity: var(--night);
+}
+.intro {
+  padding-top: 8px;
+}
+.hello {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+  line-height: 1.4;
+}
+.intro h1 {
+  font-size: clamp(2.5rem, 4.69vw, 4.45rem);
+  margin: 0.52rem 0 1rem;
+  line-height: 1.12;
+}
+.role {
+  font-weight: 700;
+  font-size: clamp(1.06rem, 1.42vw, 1.5rem);
+}
+.bio {
+  font-weight: 490;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.62;
+  color: var(--hero-muted);
+  margin-top: 0.32rem;
+  text-wrap: balance;
+}
+.intro :is(.role, .bio, .actions) {
+  width: min(44vw, 550px);
+}

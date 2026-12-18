@@ -1,0 +1,33 @@
+---
+import type { ProjectMedia } from '../content/schema.ts'
+import { dictionary, type Locale } from '../i18n/index.ts'
+import Icon from './Icon.astro'
+import ScreenshotGallery from './ScreenshotGallery.astro'
+interface Props {
+  media: ProjectMedia
+  title: string
+  locale: Locale
+  card: boolean
+}
+const { media, title, locale, card } = Astro.props
+const t = dictionary(locale)
+---
+
+{media.type === 'gallery' ? (
+  <ScreenshotGallery {locale} shots={media.shots} />
+) : (
+  <div class={'embed ' + media.type}>
+    <iframe
+      title={title}
+      loading="lazy"
+      data-src={card ? media.embed : undefined}
+      src={card ? undefined : media.embed}
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+    ></iframe>
+    <a class="textlink" href={media.url} target="_blank" rel="noopener">
+      {media.type === 'app' ? t.open : t.demo} <Icon name="external" />
+    </a>
+    {media.type === 'app' && <small>{t.startup}</small>}
+  </div>
+)}

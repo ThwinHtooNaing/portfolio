@@ -1,0 +1,28 @@
+---
+import { dictionary, href } from '../i18n/index.ts'
+import type { Route } from '../routes.ts'
+interface Props {
+  route: Route
+}
+const { locale, slug, project } = Astro.props.route
+const t = dictionary(locale)
+const home = href(locale)
+const active = slug ? 'projects' : 'home'
+const keys = ['home', 'projects', 'about', 'contact'] as const
+const links = {
+  home,
+  projects: href(locale, 'projects'),
+  about: home + '#about',
+  contact: '#contact',
+}
+---
+
+{keys.map((key) => (
+  <a
+    href={links[key]}
+    data-nav={key}
+    aria-current={key === active ? (project ? 'location' : 'page') : undefined}
+  >
+    {t[key]}
+  </a>
+))}

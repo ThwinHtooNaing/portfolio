@@ -1,0 +1,98 @@
+{
+  "id": "unispace",
+  "order": 10,
+  "featured": true,
+  "category": {
+    "en": "University media",
+    "ja": "大学の教材共有",
+    "th": "สื่อการเรียน"
+  },
+  "cover": "files",
+  "repository": "https://github.com/ThwinHtooNaing/UniSpace-Backend",
+  "slug": "unispace",
+  "anchor": "unispace",
+  "name": "UniSpace",
+  "tags": ["Spring Boot", "Flutter", "Cloudflare R2", "Java 21", "MySQL", "ClamAV"],
+  "summaries": {
+    "en": "A private workspace for university channels to share videos, slides and study materials.",
+    "ja": "大学のチャンネルで動画やスライド、教材を共有する非公開のワークスペースです。",
+    "th": "พื้นที่ส่วนตัวสำหรับแบ่งปันวิดีโอ สไลด์ และเอกสารการเรียนในแต่ละช่องของมหาวิทยาลัย"
+  },
+  "stories": {
+    "en": {
+      "title": "Keeping a file private until it’s ready",
+      "problem": "A student uploads a lecture video from a phone. The connection drops, the upload resumes, and the scanner might be busy. A classmate should only see the file once the system has verified it.",
+      "decision": "I separated the transfer of file bytes from access decisions. Spring Boot checks the channel and tracks the upload in MySQL. Flutter sends parts directly to private R2 storage using short-lived signed URLs. Completing a transfer moves the file into verification.",
+      "check": "A useful failure case is an unavailable scanner. During staging checks, the file stayed unpublished until the scanner recovered and verification succeeded. Download access still requires a separate permission check.",
+      "flows": [
+        [
+          "Sign in",
+          [
+            ["Flutter", "The user chooses their university Google account."],
+            ["Spring Boot", "The API verifies the Google identity and account status."],
+            ["Device check", "A new device must complete verification before gaining access."],
+            ["Session", "The app receives an access token and a rotating refresh token."]
+          ]
+        ],
+        [
+          "Upload video",
+          [
+            ["Flutter", "Start or resume the upload from the device."],
+            ["Spring Boot", "Check membership and issue signed part URLs."],
+            ["Private R2", "The phone uploads parts directly to object storage."],
+            [
+              "Verification",
+              "Check the format and scan the file with ClamAV. An unavailable verdict keeps it private."
+            ],
+            ["Publication", "Only a clean, validated file becomes visible to authorized members."]
+          ]
+        ],
+        [
+          "Download",
+          [
+            ["Member", "Select a file in the channel."],
+            ["API", "Recheck access and confirm the file is active."],
+            ["Signed URL", "Issue a temporary grant for this object."],
+            ["Private R2", "The client fetches the file while the grant is valid."]
+          ]
+        ]
+      ]
+    },
+    "ja": {
+      "title": "検証が終わるまでファイルを非公開にする",
+      "problem": "学生がスマートフォンから講義動画を送る途中で通信が切れたり、検査が遅れたりしても、確認が済むまで他の学生にはファイルを公開できません。",
+      "decision": "Spring Bootで権限を確認し、MySQLで進捗を管理します。Flutterから有効期限の短い署名付きURLで非公開のR2に直接分割アップロードし、転送後に検査します。",
+      "check": "ステージング環境で検査サービスが停止した際は、ファイルが非公開のまま保たれました。復旧後に検査を通過すると公開され、取得時にも権限を確認します。",
+      "flows": [
+        [
+          "ログイン",
+          [
+            ["Flutter", "大学のGoogleアカウントを選択します。"],
+            ["API", "本人確認とアカウント状態の確認を行います。"],
+            ["端末認証", "新しい端末では追加認証が必要です。"],
+            ["セッション", "アクセストークンと更新トークンを受け取ります。"]
+          ]
+        ],
+        [
+          "動画の送信",
+          [
+            ["Flutter", "転送を開始または再開します。"],
+            ["Spring Boot", "参加権限を確認し、署名付きURLを発行します。"],
+            ["R2", "端末から非公開領域へ直接送信します。"],
+            ["検査", "形式を確認し、ClamAVでスキャンします。"],
+            ["公開", "検査に合格したファイルだけをメンバーに公開します。"]
+          ]
+        ],
+        [
+          "ダウンロード",
+          [
+            ["メンバー", "ファイルを選びます。"],
+            ["API", "権限と公開状態を確認します。"],
+            ["署名付きURL", "短時間のみ有効なURLを発行します。"],
+            ["R2", "有効期限内に取得します。"]
+          ]
+        ]
+      ]
+    }
+  }
+}

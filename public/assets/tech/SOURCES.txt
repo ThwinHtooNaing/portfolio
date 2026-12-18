@@ -1,0 +1,12 @@
+Devicon v2.17.0 (MIT, see LICENSE-devicon.txt)
+https://github.com/devicons/devicon/tree/v2.17.0/icons
+Original SVGs: cloudflare, dart, flutter, git, java, javascript, junit, mysql, nextjs, python, react, spring, streamlit, thymeleaf.
+Plain SVGs: linux, maven (colored).
+
+Simple Icons 13.21.0 (CC0, see LICENSE-simple-icons.txt)
+https://github.com/simple-icons/simple-icons/tree/13.21.0/icons
+Original SVG: cssmodules.
+Colored SVGs: jsonwebtokens, springboot, springsecurity.
+
+Local symbols: bcrypt (lock), jspdf (document), qrcode (QR motif), database (SQL and JPA), shield (ClamAV), language (Statistical NLP), mockito (cocktail glass).
+All trademarks belong to their respective owners.

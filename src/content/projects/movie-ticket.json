@@ -1,0 +1,164 @@
+{
+  "id": "movie-ticket",
+  "order": 60,
+  "featured": false,
+  "category": {
+    "en": "Cinema booking",
+    "ja": "映画チケット予約",
+    "th": "การจองตั๋วหนัง"
+  },
+  "cover": "cinema",
+  "repository": "https://github.com/ThwinHtooNaing/movie_ticket",
+  "slug": "movie-ticket",
+  "anchor": "movie-ticket",
+  "name": "Movie Ticket Booking System",
+  "programmingLanguage": "JavaScript",
+  "tags": [
+    "Next.js",
+    "React",
+    "MySQL",
+    "JavaScript",
+    "CSS Modules",
+    "mysql2",
+    "bcrypt",
+    "jsPDF",
+    "qrcode"
+  ],
+  "summaries": {
+    "en": "Browse showtimes, choose seats and download a PDF ticket with a QR code. The checkout simulates card and Thai QR payments.",
+    "ja": "上映日時と座席を選び、QRコード付きのPDFチケットをダウンロードできます。カード決済とタイのQR決済はシミュレーションです。",
+    "th": "เลือกรอบฉายและที่นั่ง แล้วดาวน์โหลดตั๋ว PDF พร้อมคิวอาร์โค้ด ระบบจำลองการชำระเงินด้วยบัตรและไทยคิวอาร์โดยไม่มีการตัดเงินจริง"
+  },
+  "stories": {
+    "en": {
+      "title": "When does a seat become a booking?",
+      "problem": "A seat can be free for the afternoon show and taken for the evening one. Even within a single show, two people could see the same empty seat while deciding what to book.",
+      "decision": "I used the showtime to connect the seating plan, prices and reservations. The React seat map keeps a draft selection in the browser. Only checkout sends the selection to the booking API, which writes the booking, its seats and a simulated payment together.",
+      "features": [
+        [
+          "Find a screening",
+          "The catalogue filters films by genre and cinemas by district. The movies API also accepts a search parameter, but the catalogue has no search box. Picking a date groups showtimes by cinema and screen."
+        ],
+        [
+          "Choose seats",
+          "The map disables reserved seats and updates the total as you select or deselect available seats. Guests can check out with an email address and phone number."
+        ],
+        [
+          "Simulate payment",
+          "The card form checks for completed fields. The Thai QR option displays a code and submits the booking immediately. Both paths record a completed payment in MySQL. No payment gateway processes a charge."
+        ],
+        [
+          "Return after the show",
+          "Signed-in users can see upcoming and past confirmed bookings. Movie pages display approved reviews and accept anonymous ratings and comments."
+        ]
+      ],
+      "architecture": [
+        [
+          "React UI",
+          "CSS Modules style the catalogue, seat map and checkout. Local storage carries the draft between pages."
+        ],
+        [
+          "Next.js routes",
+          "App Router handlers read showtimes, check credentials and process bookings."
+        ],
+        [
+          "MySQL",
+          "A mysql2 connection pool serves the queries. One connection handles the entire booking transaction."
+        ]
+      ],
+      "relationships": [
+        [
+          "Cinema and screen",
+          "Each screen belongs to a cinema and has its own seats. A showtime pairs a movie with a screen and start time."
+        ],
+        [
+          "Seats and prices",
+          "Seat reservations connect a booking to seats for one showtime. The pricing table pairs a showtime and seat class with a price."
+        ],
+        [
+          "Bookings and payments",
+          "A booking points to a showtime and can reference a user or store guest details. Each payment references its booking. Movie reviews link to a movie and can omit the user."
+        ]
+      ],
+      "flows": [
+        [
+          "Book a ticket",
+          [
+            [
+              "Showtime",
+              "Pick a movie and date. The page groups scheduled times by cinema and screen."
+            ],
+            [
+              "Seats",
+              "The seats endpoint joins the screen layout with reservations for this showtime. Try selecting seats in the example row below. A2 is already reserved.",
+              "seats"
+            ],
+            [
+              "Checkout",
+              "The payment page starts a ten-minute countdown. If it expires, the browser clears the draft and returns to the movie page."
+            ],
+            [
+              "Payment",
+              "Choose the card or Thai QR simulation. The browser submits the showtime, seats and contact details to POST /api/bookings."
+            ],
+            [
+              "Ticket",
+              "On confirmation, the browser displays a QR code. Downloading the ticket uses qrcode and jsPDF to put the code and seat labels into a PDF."
+            ]
+          ]
+        ],
+        [
+          "Authentication",
+          [
+            [
+              "Register",
+              "The signup route checks required fields, password length and whether the email is already registered."
+            ],
+            [
+              "Hash",
+              "bcrypt hashes the password with a cost of 10. The route saves the hash and profile in the users table."
+            ],
+            [
+              "Sign in",
+              "The login route finds the user by email and compares the submitted password with the stored hash using bcrypt."
+            ],
+            [
+              "History",
+              "The browser stores the profile and sign-in flag locally. The bookings page sends the user ID to the history route, which splits confirmed bookings by showtime."
+            ]
+          ]
+        ],
+        [
+          "Booking transaction",
+          [
+            [
+              "Validate",
+              "The route requires a showtime and at least one seat. For guests it also checks for an email address and phone number."
+            ],
+            [
+              "Price",
+              "After starting a transaction, the handler queries showtime_pricing for each submitted seat class and sums the returned prices."
+            ],
+            [
+              "Reserve",
+              "The handler inserts one confirmed booking, then one seat_reservations row for each seat with its price."
+            ],
+            [
+              "Record payment",
+              "The handler adds a payments row for the booking total with a completed status and timestamp. This is a simulated result."
+            ],
+            [
+              "Commit or roll back",
+              "On success the route commits and returns the booking ID. If a write throws, it requests a rollback. Both paths release the connection."
+            ]
+          ]
+        ]
+      ],
+      "challenges": [
+        "The countdown limits checkout time in the browser. It does not hold seats on the server. The booking route does not recheck availability before inserting reservations, and the repository includes no schema to verify a unique constraint on showtime and seat.",
+        "The success page generates its own ticket reference even though the API returns a booking ID. Reusing the saved ID would make the QR code traceable to the booking. A server-managed session would also let the history route identify the signed-in user independently of browser storage."
+      ],
+      "check": "An isolated check of the booking handler used a simulated MySQL connection. It rejected a guest request missing contact details, priced two seats from the query results and called rollback when the payment insert failed. The next test needs a real database and two simultaneous requests for the same seat. Grouping writes in a transaction and preventing duplicate reservations are separate requirements."
+    }
+  }
+}

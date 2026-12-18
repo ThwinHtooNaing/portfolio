@@ -1,0 +1,25 @@
+---
+import { techIcons } from '../content/site.ts'
+interface Props {
+  items: string[]
+  skills?: boolean
+}
+const { items, skills = false } = Astro.props
+---
+
+<ul class={skills ? 'skills' : 'tags'} lang="en">
+  {items.map((tag) => (
+    <li>
+      {techIcons[tag] && (
+        <img
+          src={'/assets/tech/' + techIcons[tag] + '.svg'}
+          alt=""
+          width="20"
+          height="20"
+          loading="lazy"
+        />
+      )}
+      {tag}
+    </li>
+  ))}
+</ul>

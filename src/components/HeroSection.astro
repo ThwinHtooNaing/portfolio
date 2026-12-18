@@ -1,0 +1,29 @@
+---
+import { dictionary, type Locale } from '../i18n/index.ts'
+import { owner } from '../content/site.ts'
+import { landscape } from '../ui/landscape.ts'
+import Icon from './Icon.astro'
+interface Props {
+  locale: Locale
+}
+const t = dictionary(Astro.props.locale)
+---
+
+<div class="hero">
+  <div class="sky" set:html={landscape()} />
+  <div class="wrap intro">
+    <div class="hello">{t.intro}</div>
+    <!-- prettier-ignore -->
+    <h1 lang="en">{owner}<span>.</span></h1>
+    <p class="role">{t.role}</p>
+    <p class="bio">{t.bio}</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">
+        {t.explore} <Icon name="down" />
+      </a>
+      <a class="btn secondary" href="/assets/Thwin-Htoo-Naing-CV.pdf" download>
+        <Icon name="download" /> {t.cv}
+      </a>
+    </div>
+  </div>
+</div>

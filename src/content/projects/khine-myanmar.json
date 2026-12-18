@@ -1,0 +1,48 @@
+{
+  "id": "khine-myanmar",
+  "order": 30,
+  "featured": true,
+  "category": {
+    "en": "Marketplace",
+    "ja": "マーケットプレイス",
+    "th": "ตลาดออนไลน์"
+  },
+  "cover": "shop",
+  "repository": "https://github.com/ThwinHtooNaing/KhineMyanmar-THN-",
+  "slug": "khine-myanmar",
+  "anchor": "khine",
+  "name": "Khine Myanmar",
+  "media": [
+    {
+      "type": "youtube",
+      "url": "https://youtu.be/hrvLo_q8H3k",
+      "embed": "https://www.youtube-nocookie.com/embed/hrvLo_q8H3k"
+    }
+  ],
+  "tags": ["Java", "Spring Security", "MySQL", "Spring Boot", "JUnit"],
+  "summaries": {
+    "en": "A multi-vendor marketplace connecting independent shops, customers and delivery teams.",
+    "ja": "店舗、購入者、配送員をつなぐ電子商取引のプラットフォームです。",
+    "th": "ตลาดออนไลน์สำหรับร้านค้าหลายร้าน ลูกค้า และทีมจัดส่ง"
+  },
+  "stories": {
+    "en": {
+      "title": "Following an order from cart to doorstep",
+      "problem": "Several people work on one order. A customer selects products, a shop handles the order, an administrator assigns a courier, and the courier updates its progress. Each person needs different controls.",
+      "decision": "I used Spring Security to separate responsibilities by role. Shop owners manage products and orders, while administrators control assignments. Order history gives customers a way to follow the delivery after checkout.",
+      "check": "I worked on checkout, sales reporting and delivery assignment tests. A particularly useful boundary is a delivery account trying to act on an order assigned to somebody else.",
+      "flows": [
+        [
+          "Order lifecycle",
+          [
+            ["Customer", "Choose products and place an order."],
+            ["Shop", "Review the order for fulfillment."],
+            ["Admin", "Assign the delivery to a courier."],
+            ["Courier", "Update the delivery status."],
+            ["History", "The customer can follow the order from their account."]
+          ]
+        ]
+      ]
+    }
+  }
+}

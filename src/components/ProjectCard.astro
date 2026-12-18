@@ -1,0 +1,50 @@
+---
+import { dictionary, href, localize, type Locale } from '../i18n/index.ts'
+import type { Project } from '../content/schema.ts'
+import { projectPath } from '../routes.ts'
+import { artwork } from '../ui/art.ts'
+import Technologies from './Technologies.astro'
+import ProjectMedia from './ProjectMedia.astro'
+import Icon from './Icon.astro'
+interface Props {
+  project: Project
+  locale: Locale
+  variant?: 'featured' | 'compact' | 'archive'
+}
+const { project, locale, variant = 'archive' } = Astro.props
+const Heading = variant === 'featured' ? 'h3' : 'h2'
+const t = dictionary(locale)
+const url = href(locale, projectPath(project))
+---
+
+{variant === 'compact' ? (
+  <article id={project.anchor}>
+    <Fragment set:html={artwork(project.cover)} />
+    <div>
+      <a class="textlink" lang="en" href={url}>
+        {project.name} <Icon name="arrow" />
+      </a>
+      <ProjectMedia {project} {locale} card />
+    </div>
+  </article>
+) : (
+  <article class="card" id={project.anchor}>
+    <div class="cover">
+      <Fragment set:html={artwork(project.cover)} />
+      {Boolean(project.media?.length) && (
+        <div class="launchers">
+          <ProjectMedia {project} {locale} card />
+        </div>
+      )}
+    </div>
+    <div class="cardCopy">
+      <span class="label">{localize(project.category, locale)}</span>
+      <Heading lang="en">{project.name}</Heading>
+      <p>{localize(project.summaries, locale)}</p>
+      <Technologies items={project.tags.slice(0, 3)} />
+      <a class="textlink" href={url} aria-label={t.read + ' · ' + project.name}>
+        {t.read} <Icon name="arrow" />
+      </a>
+    </div>
+  </article>
+)}

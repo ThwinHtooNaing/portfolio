@@ -1,0 +1,12 @@
+---
+import { dictionary, href, type Locale } from '../i18n/index.ts'
+import { owner } from '../content/site.ts'
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+---
+
+<a class="brand" href={href(locale)} aria-label={owner + ' · ' + dictionary(locale).home} lang="en">
+  thn<span>.</span>
+</a>

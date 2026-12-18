@@ -1,0 +1,149 @@
+{
+  "id": "city-star",
+  "order": 20,
+  "featured": true,
+  "category": {
+    "en": "Clinic management",
+    "ja": "診療予約管理",
+    "th": "การจัดการคลินิก"
+  },
+  "cover": "clinic",
+  "repository": "https://github.com/ThwinHtooNaing/cityStar",
+  "slug": "city-star",
+  "anchor": "clinic",
+  "name": "City Star Clinic",
+  "media": [
+    {
+      "type": "gallery",
+      "shots": [
+        [
+          "dashboard",
+          {
+            "en": "Admin dashboard",
+            "ja": "管理者ダッシュボード",
+            "th": "แดชบอร์ดผู้ดูแลระบบ"
+          }
+        ],
+        [
+          "booking",
+          {
+            "en": "Booking home",
+            "ja": "予約トップ",
+            "th": "หน้าจองคิว"
+          }
+        ],
+        [
+          "login",
+          {
+            "en": "Sign in",
+            "ja": "ログイン",
+            "th": "เข้าสู่ระบบ"
+          }
+        ],
+        [
+          "register",
+          {
+            "en": "Registration",
+            "ja": "新規登録",
+            "th": "สมัครสมาชิก"
+          }
+        ],
+        [
+          "clinic-about",
+          {
+            "en": "About the clinic",
+            "ja": "クリニック紹介",
+            "th": "เกี่ยวกับคลินิก"
+          }
+        ],
+        [
+          "availability",
+          {
+            "en": "Doctor availability",
+            "ja": "診療可能な時間帯",
+            "th": "เวลาว่างของแพทย์"
+          }
+        ],
+        [
+          "doctor-list",
+          {
+            "en": "Doctor appointments",
+            "ja": "医師の予約一覧",
+            "th": "รายการนัดหมายของแพทย์"
+          }
+        ],
+        [
+          "admin-list",
+          {
+            "en": "Admin appointments",
+            "ja": "管理者用予約一覧",
+            "th": "รายการนัดหมายของผู้ดูแลระบบ"
+          }
+        ],
+        [
+          "history",
+          {
+            "en": "Appointment history",
+            "ja": "予約履歴",
+            "th": "ประวัติการนัดหมาย"
+          }
+        ],
+        [
+          "profile",
+          {
+            "en": "Patient profile",
+            "ja": "患者プロフィール",
+            "th": "ข้อมูลผู้ป่วย"
+          }
+        ]
+      ]
+    }
+  ],
+  "tags": ["Java 21", "Spring Boot", "MySQL", "Thymeleaf", "Spring Data JPA"],
+  "summaries": {
+    "en": "A clinic booking system that keeps patients, doctors and staff on the same schedule.",
+    "ja": "患者、医師、スタッフの予定をつなぐ診療予約システムです。",
+    "th": "ระบบนัดหมายที่ช่วยให้ผู้ป่วย แพทย์ และเจ้าหน้าที่เห็นตารางตรงกัน"
+  },
+  "stories": {
+    "en": {
+      "title": "One appointment, two connected writes",
+      "problem": "When a doctor confirms a booking, the patient needs to see the same status the clinic sees. A notification that disagrees with the schedule would leave the patient unsure whether to visit.",
+      "decision": "In DoctorService.updateStatus I update the appointment and create its patient notification inside a transactional service method. The dashboard queries the next three pending appointments for that doctor within the day’s time range.",
+      "check": "A regression test should force the notification write to fail and verify the appointment change rolls back. I would also check the ordering of four pending bookings and a fifth one just outside the day boundary.",
+      "flows": [
+        [
+          "Confirm booking",
+          [
+            ["Patient", "Request a free appointment slot."],
+            ["Doctor", "Choose a pending appointment and confirm it."],
+            [
+              "Service",
+              "Set the new status and create the patient notification in one transaction."
+            ],
+            ["MySQL", "Commit both changes together."],
+            ["Patient", "Check the updated appointment history."]
+          ]
+        ]
+      ]
+    },
+    "th": {
+      "title": "หนึ่งนัดหมายกับการบันทึกสองรายการ",
+      "problem": "เมื่อแพทย์ยืนยันนัด ผู้ป่วยต้องเห็นสถานะเดียวกับคลินิก หากข้อความแจ้งเตือนไม่ตรงกับตาราง ผู้ป่วยอาจไม่แน่ใจว่าควรมาเมื่อใด",
+      "decision": "ผมใช้ธุรกรรมเดียวใน DoctorService.updateStatus เพื่อบันทึกสถานะนัดและสร้างการแจ้งเตือนให้ผู้ป่วย ส่วนหน้าหลักของแพทย์จะแสดงสามนัดที่รอยืนยันถัดไปของวันนั้น",
+      "check": "ควรทดสอบกรณีบันทึกข้อความแจ้งเตือนไม่สำเร็จว่าระบบย้อนสถานะนัดกลับหรือไม่ รวมถึงตรวจลำดับนัดและช่วงเวลาข้ามวัน",
+      "flows": [
+        [
+          "ยืนยันนัด",
+          [
+            ["ผู้ป่วย", "เลือกช่วงเวลาที่ว่าง"],
+            ["แพทย์", "ตรวจสอบและยืนยันนัดหมาย"],
+            ["บริการ", "เปลี่ยนสถานะและสร้างการแจ้งเตือนในธุรกรรมเดียว"],
+            ["MySQL", "บันทึกสองรายการพร้อมกัน"],
+            ["ผู้ป่วย", "ดูสถานะใหม่ในประวัติการนัด"]
+          ]
+        ]
+      ]
+    }
+  }
+}

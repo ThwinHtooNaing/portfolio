@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+button,
+summary,
+a {
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+button,
+summary,
+.tools a,
+.btn,
+.textlink,
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: var(--target);
+  min-width: var(--target);
+  max-width: 100%;
+}
+svg,
+img {
+  display: block;
+  max-width: 100%;
+}
+.icon {
+  flex: none;
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 4px;
+}
+.hero :focus-visible,
+.overlay :focus-visible {
+  outline-color: var(--hero-ink);
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(82%, 1200px);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.22;
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2.3rem, 4.4vw, 4.9rem);
+  font-weight: 820;
+  margin: 0.65rem 0 1.2rem;
+  letter-spacing: -0.058em;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 1.7rem;
+}
+.btn {
+  border: 1px solid transparent;
+  padding: 12px 21px;
+  font-size: 0.94rem;
+  font-weight: 720;
+  line-height: 1.5;
+  border-radius: 13px;
+  min-height: 49px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn .icon {
+  width: 18px;
+}
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--outline);
+}
+.primary {
+  background: var(--hero-ink);
+  color: var(--paper);
+  box-shadow: 0 4px 0 #0001;
+}
+.hero .secondary {
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  color: var(--hero-ink);
+}
+h2 {
+  font-size: clamp(1.8rem, 2.45vw, 2.45rem);
+  font-weight: 790;
+}
+h3,
+.card h2 {
+  font-size: clamp(1.2rem, 1.65vw, 1.36rem);
+}

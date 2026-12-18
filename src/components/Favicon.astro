@@ -1,0 +1,64 @@
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico" data-avatar />
+{[16, 32, 48].map((size) => (
+  <link
+    rel="icon"
+    type="image/png"
+    sizes={size + 'x' + size}
+    href={'/favicon-' + size + 'x' + size + '.png'}
+    data-avatar
+  />
+))}
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
+<script is:inline>
+  ;(() => {
+    if (!window.matchMedia) return
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+    const icons = Array.from(document.querySelectorAll('link[data-avatar]'), (link) => [
+      link,
+      link.getAttribute('href'),
+    ])
+    // Some browsers temporarily replace this animation with a native loading indicator.
+    const frames = ['half', 'closed', 'half', null]
+    const durations = [55, 85, 70]
+    const firstBlink = 180
+    let timer
+    function show(frame) {
+      for (const [link, open] of icons) {
+        const href = frame ? open.slice(0, -4) + '-' + frame + open.slice(-4) : open
+        if (link.getAttribute('href') !== href) link.setAttribute('href', href)
+      }
+    }
+    function stop() {
+      clearTimeout(timer)
+      show()
+    }
+    function blink(step = 0) {
+      if (!motion.matches || document.hidden) return stop()
+      show(frames[step])
+      const delay = durations[step] ?? 2400 + Math.random() * 1800
+      timer = setTimeout(() => blink((step + 1) % frames.length), delay)
+    }
+    function start() {
+      stop()
+      if (motion.matches && !document.hidden) timer = setTimeout(blink, firstBlink)
+    }
+    window.addEventListener('load', stop, { once: true })
+    window.addEventListener('pagehide', stop)
+    document.addEventListener('visibilitychange', stop)
+    motion.addEventListener?.('change', stop)
+    if (document.readyState !== 'complete') start()
+
+    // Also cover the wait for the next document when the Navigation API is present.
+    if (!('navigation' in window)) return
+    window.navigation?.addEventListener('navigate', (event) => {
+      if (
+        event.destination.sameDocument ||
+        event.downloadRequest != null ||
+        new URL(event.destination.url).origin !== location.origin
+      )
+        return
+      start()
+      event.signal.addEventListener('abort', stop, { once: true })
+    })
+  })()
+</script>

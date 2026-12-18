@@ -1,0 +1,29 @@
+---
+import { dictionary, href, type Locale } from '../i18n/index.ts'
+import type { Project } from '../content/schema.ts'
+import { neighbors } from '../content/catalog.ts'
+import { projectPath } from '../routes.ts'
+import { artwork } from '../ui/art.ts'
+import Icon from './Icon.astro'
+interface Props {
+  projects: Project[]
+  id: string
+  locale: Locale
+}
+const { projects, id, locale } = Astro.props
+const t = dictionary(locale)
+const adjacent = neighbors(projects, id)
+---
+
+<nav class="projectNav" aria-label={t.projects}>
+  {Object.entries(adjacent).map(([rel, target]) => (
+    <a class={rel + 'Project'} rel={rel} href={href(locale, projectPath(target))}>
+      <Icon name={rel === 'prev' ? 'back' : 'arrow'} />
+      <Fragment set:html={artwork(target.cover)} />
+      <span>
+        {rel === 'prev' ? t.prior : t.another}
+        <strong lang="en">{target.name}</strong>
+      </span>
+    </a>
+  ))}
+</nav>
