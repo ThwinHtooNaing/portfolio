@@ -1,0 +1,15 @@
+{
+ "name":"thwin-htoo-naing-portfolio",
+ "version":"2.0.0",
+ "private":true,
+ "type":"module",
+ "engines":{"node":">=24.13.0"},
+ "scripts":{
+  "dev":"astro dev",
+  "build":"astro build",
+  "preview":"astro preview",
+  "offline":"node scripts/offline.mjs",
+  "test":"node --test scripts/portfolio.test.mjs"
+ },
+ "dependencies":{"astro":"^6.0.0","@fontsource-variable/plus-jakarta-sans":"^5.2.0"}
+}

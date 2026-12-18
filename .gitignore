@@ -1,0 +1,8 @@
+node_modules/
+.astro/
+dist/
+offline/
+.env*
+!.env.example
+.vercel/
+*.log
