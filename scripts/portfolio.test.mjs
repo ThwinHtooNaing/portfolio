@@ -11,6 +11,14 @@ import { origin, skillSets, techIcons } from '../src/content/site.ts'
 const root = new URL('https://preview.invalid/')
 const pages = new Map(routes.map((route) => [route.path, page(route)]))
 
+test('the production origin and robots sitemap use the www host directly', () => {
+  assert.equal(origin, 'https://www.thwinhtoonaing.me')
+  assert.equal(
+    readOutput('robots.txt'),
+    'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n',
+  )
+})
+
 test('all public pages have one title, H1 and valid structured data', () => {
   assert.equal(pages.size, locales.length * (projects.length + 2))
   for (const [path, { head, body }] of pages) {
@@ -24,6 +32,9 @@ test('all public pages have one title, H1 and valid structured data', () => {
     const data = JSON.parse(blocks[0][1])
     assert.equal(data['@context'], 'https://schema.org', path)
     assert.ok(data['@type'], path)
+    const targets = data.itemListElement ?? [data]
+    for (const { url } of targets) assert.equal(new URL(url).origin, origin, path)
+    assert.ok(head.includes('property="og:image" content="' + origin + '/share.jpg"'), path)
     for (const m of body.matchAll(/<img [^>]+>/g)) assert.match(m[0], /\balt="/)
   }
 })
@@ -91,6 +102,11 @@ test('published alternates are reciprocal, use production URLs and match the sit
     assert.ok(head.includes('rel="canonical" href="' + url + '"'), path)
     assert.ok(
       links.some(([, , target]) => target === url),
+      path,
+    )
+    assert.equal(
+      links.find(([, lang]) => lang === 'x-default')?.[2],
+      links.find(([, lang]) => lang === 'en')?.[2],
       path,
     )
     published.set(url, links)

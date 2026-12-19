@@ -1,6 +1,6 @@
 # Thwin Htoo Naing · Portfolio
 
-A static Astro 7 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The configured canonical host is [thwinhtoonaing.me](https://thwinhtoonaing.me).
+A static Astro 7 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The canonical host is [www.thwinhtoonaing.me](https://www.thwinhtoonaing.me/). Vercel redirects the apex domain to this host with HTTP 308.
 
 ## Development
 
@@ -35,13 +35,13 @@ The portable export uses relative file links, system fonts, classic JavaScript a
 
 | Location                                   | Responsibility                                                                                  |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `src/pages/`, `src/layouts/Document.astro` | Static paths, 404, sitemap, shared document, early theme and favicon.                           |
+| `src/pages/`, `src/layouts/Document.astro` | Static paths, 404, robots.txt, sitemap, shared document, early theme and favicon.               |
 | `src/components/`                          | Typed Astro markup for navigation, hero, cards, media, case studies, walkthroughs and metadata. |
 | `src/content.config.ts`, `src/content/`    | Astro collection, Zod schema, project JSON, catalogue rules, profile and technology icons.      |
 | `src/i18n/`, `src/routes.ts`, `src/seo.ts` | Dictionaries, locale helpers, stable routes and metadata.                                       |
 | `src/ui/`, `src/styles/`                   | SVG geometry, theme tokens, component rules, breakpoints and motion.                            |
 | `src/client/`, `src/assets.ts`             | Document-local enhancements and esbuild bundles at the original CSS and JS URLs.                |
-| `public/`                                  | Avatar, icons, illustrations, CV, screenshots, robots and sharing image.                        |
+| `public/`                                  | Avatar, icons, illustrations, CV, screenshots and sharing image.                                |
 | `scripts/`                                 | Tests, portable export, test-only combined media fixture and favicon generator.                 |
 
 Astro renders HTML at build time. Native details, links and dialogs handle standard interactions. The enhanced controls require no framework hydration. Keep all project text in escaped Astro expressions. Only trusted SVG geometry and escaped JSON-LD use raw HTML. The site uses global styles for shared theme changes, cross-component selectors and embedded SVGs.
@@ -108,7 +108,9 @@ Run `node scripts/favicons.mjs` to regenerate the supplied avatar’s icons. The
 
 ## SEO and deployment
 
-`src/seo.ts` builds page metadata, structured data and the sitemap from the same catalogue. Use localized `seo.title` for the social title and `seo.description` to override the summary. Browser titles use `tabTitle`. Missing article translations point to English, carry noindex and stay out of the sitemap. Only published translations receive alternate links and x-default. Keep `public/robots.txt` aligned with the canonical origin in `src/content/site.ts`.
+Set the production `origin` in `src/content/site.ts` without a trailing slash. Astro uses it for the `site` setting. Canonical and alternate links, Open Graph URLs, the sharing image, structured data, the sitemap and the generated `robots.txt` all use the same value.
+
+`src/seo.ts` builds page metadata, structured data and the sitemap from the same catalogue. Use localized `seo.title` for the social title and `seo.description` to override the summary. Browser titles use `tabTitle`. Missing article translations point to English, carry noindex and stay out of the sitemap. Only published translations receive alternate links and x-default.
 
 For an authorized deployment, use Vercel’s Astro preset with Node 24, `npm ci`, `npm run build` and `dist/` as the output. Keep development dependencies installed during the build. The production HTML references Vercel Insights. Check the preview deployment’s localized routes, custom 404, analytics endpoint, sitemap, external embeds and downloads before publishing. Keep work on the feature branch and merge only after approval.
 

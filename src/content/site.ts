@@ -1,4 +1,4 @@
-export const origin = 'https://thwinhtoonaing.me'
+export const origin = 'https://www.thwinhtoonaing.me'
 export const owner = 'Thwin Htoo Naing'
 export const tabTitle = (page?: string) => (page ? page + ' | ' : '') + 'Thwin H. Naing'
 export const github = 'https://github.com/ThwinHtooNaing'

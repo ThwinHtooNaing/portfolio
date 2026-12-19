@@ -17,6 +17,7 @@ export const installed = existsSync('node_modules/astro/package.json')
 const resources = [
   'interactions.js',
   'portfolio.css',
+  'robots.txt',
   'sitemap.xml',
   '404.html',
   'media-fixture/index.html',
