@@ -8,6 +8,30 @@
   color: var(--hero-ink);
   background: var(--sky);
 }
+@media (min-width: 921px) {
+  /* Fade individual highlights behind the introduction, including on wide screens. */
+  .scene :is(.twinkles, .fireflies) {
+    mask-image: linear-gradient(90deg, #0003 53%, #000 61%);
+    mask-origin: view-box;
+    mask-clip: view-box;
+  }
+  .sky:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: var(--night);
+    background: linear-gradient(90deg, #10102a70, #10102a60 40%, transparent 60%);
+    mask-image: linear-gradient(transparent, #000 38%, #000 70%, transparent 88%);
+  }
+  /* Keep the figure opposite the text, including the twilight overlay. */
+  .hero:dir(rtl) .sky,
+  .hero:dir(rtl)::after {
+    scale: -1 1;
+  }
+  .intro:dir(rtl) h1 {
+    text-align: right;
+  }
+}
 .sky {
   position: absolute;
   inset: 0;
@@ -61,4 +85,13 @@
 }
 .intro :is(.role, .bio, .actions) {
   width: min(44vw, 550px);
+}
+@media (min-width: 921px) and (max-width: 1000px) {
+  .intro .btn {
+    padding-inline: 12px;
+    font-size: 0.86rem;
+  }
+  .intro .actions {
+    max-width: 48vw;
+  }
 }

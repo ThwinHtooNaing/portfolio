@@ -1,6 +1,6 @@
 # Thwin Htoo Naing · Portfolio
 
-A static Astro 6 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The canonical host is [thwinhtoonaing.me](https://thwinhtoonaing.me).
+A static Astro 6 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The configured canonical host is [thwinhtoonaing.me](https://thwinhtoonaing.me).
 
 ## Development
 
@@ -90,7 +90,7 @@ Use the optional `repository` for a full URL. Other optional keys include `statu
 
 - Place a licensed SVG in `public/assets/tech/`, record the source in `SOURCES.txt` and update `techIcons` in `src/content/site.ts`. Use its display name in project tags or a skill group. The same module holds profile and contact links.
 - For a gallery, put the WebP files in `public/assets/` and set `media` to an array such as `[{"type":"gallery","shots":[["dashboard",{"en":"Admin dashboard","ja":"管理画面"}]]}]`. Use filenames without extensions. The build rejects missing images.
-- For a video use `{"type":"youtube","url":"https://youtu.be/VIDEO_ID","embed":"https://www.youtube-nocookie.com/embed/VIDEO_ID"}`. For the existing Streamlit integration use `type: "app"` with the public URL and embed URL. Cards load a player only after activation. Detail pages use lazy frames. Always test direct links as well.
+- Use HTTPS links without embedded credentials. For a video use `{"type":"youtube","url":"https://youtu.be/VIDEO_ID","embed":"https://www.youtube-nocookie.com/embed/VIDEO_ID"}`. For the existing Streamlit integration use `type: "app"` with the public URL and embed URL. Review additional apps individually in `src/content/schema.ts`. Cards load a player only after activation. Detail pages use lazy frames. Always test direct links as well.
 - For published developer articles add `"articles": [{"title":"Article title","url":"https://example.org/article"}]`. Only include real published links. No blog service is needed.
 
 ## Add an interface language or translate a case study
@@ -112,4 +112,6 @@ Run `node scripts/favicons.mjs` to regenerate the supplied avatar’s icons. The
 
 For an authorized deployment, use Vercel’s Astro preset with Node 24, `npm ci`, `npm run build` and `dist/` as the output. Keep development dependencies installed during the build. The production HTML references Vercel Insights. Check the preview deployment’s localized routes, custom 404, analytics endpoint, sitemap, external embeds and downloads before publishing. Keep work on the feature branch and merge only after approval.
 
-See [the audit and regression checklist](docs/audit.md) for the migration record.
+Before release, confirm that the canonical host serves the site directly, the secondary host redirects to it and slashless page URLs redirect to the matching trailing-slash URLs. Check the resolved Node version in the build log because the package engine range also permits newer majors.
+
+See the [migration record](docs/audit.md) and the [production readiness audit](docs/production-readiness-audit.md) for test results, release checks and rollback steps.

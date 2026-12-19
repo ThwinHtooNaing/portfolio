@@ -28,25 +28,6 @@
 .moreWork .textlink {
   justify-content: flex-start;
 }
-@media (min-width: 921px) {
-  .sky:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: var(--night);
-    background: linear-gradient(90deg, #10102a70, #10102a60 40%, transparent 60%);
-    mask-image: linear-gradient(transparent, #000 38%, #000 70%, transparent 88%);
-  }
-}
-@media (min-width: 921px) and (max-width: 1000px) {
-  .intro .btn {
-    padding-inline: 12px;
-    font-size: 0.86rem;
-  }
-  .intro .actions {
-    max-width: 48vw;
-  }
-}
 .selected {
   padding-block: clamp(34px, 3.2vw, 66px) 76px;
 }

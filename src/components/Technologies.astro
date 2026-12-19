@@ -1,7 +1,7 @@
 ---
 import { techIcons } from '../content/site.ts'
 interface Props {
-  items: string[]
+  items: readonly string[]
   skills?: boolean
 }
 const { items, skills = false } = Astro.props

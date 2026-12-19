@@ -1,4 +1,5 @@
 import { all, modified, select } from './dom.ts'
+import { formatNumber } from '../i18n/format.ts'
 
 export function previews() {
   for (const launch of all('.launch')) {
@@ -16,8 +17,18 @@ export function previews() {
       dialog.showModal()
       if (frame?.dataset.src) frame.src = frame.dataset.src
     })
-    // Stop audio and release the third-party document on close.
-    dialog.addEventListener('close', () => frame?.removeAttribute('src'))
+    // When the browser forwards Escape, dismiss just the top layer.
+    dialog.addEventListener('cancel', (event) => {
+      const active = document.fullscreenElement
+      if (active && dialog.contains(active)) {
+        event.preventDefault()
+        void document.exitFullscreen()
+      }
+    })
+    dialog.addEventListener('close', () => {
+      frame?.removeAttribute('src')
+      launch.focus({ preventScroll: true })
+    })
   }
   for (const gallery of all('section.gallery')) bindGallery(gallery)
 }
@@ -25,8 +36,10 @@ function bindGallery(gallery: HTMLElement) {
   const shots = all('[data-shot]', gallery)
   const full = gallery.querySelector<HTMLAnchorElement>('.full')
   const image = full?.querySelector('img')
-  const caption = gallery.querySelector('.galleryControls strong')
-  if (!full || !image || !caption || !shots.length) return
+  const counter = gallery.querySelector('.galleryControls bdi')
+  const caption = counter?.parentElement
+  if (!full || !image || !counter || !caption || !shots.length) return
+  const locale = document.documentElement.lang
   let current = 0
   const show = (index: number) => {
     current = (index + shots.length) % shots.length
@@ -37,15 +50,25 @@ function bindGallery(gallery: HTMLElement) {
     select(shots, button)
     full.href = image.src = source
     image.alt = name
-    caption.textContent = current + 1 + ' / ' + shots.length + ' · ' + name
+    counter.textContent =
+      formatNumber(locale, current + 1) + ' / ' + formatNumber(locale, shots.length)
+    caption.replaceChildren(counter, ' · ' + name)
   }
-  shots.forEach((button, index) => button.addEventListener('click', () => show(index)))
+  // WebKit can leave focus on the dialog after a click. Keep arrow keys in the gallery.
+  const bindButton = (button: HTMLElement, index: () => number) => {
+    button.addEventListener('click', () => {
+      show(index())
+      button.focus({ preventScroll: true })
+    })
+  }
+  shots.forEach((button, index) => bindButton(button, () => index))
   for (const button of all('[data-move]', gallery))
-    button.addEventListener('click', () => show(current + Number(button.dataset.move)))
+    bindButton(button, () => current + Number(button.dataset.move))
   gallery.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
-    show(current + (event.key === 'ArrowLeft' ? -1 : 1))
+    const nextKey = getComputedStyle(gallery).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+    show(current + (event.key === nextKey ? 1 : -1))
     if (event.target instanceof HTMLElement && shots.includes(event.target)) shots[current].focus()
   })
   bindFullscreen(gallery, full)

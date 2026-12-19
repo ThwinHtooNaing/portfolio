@@ -36,7 +36,7 @@ const t = dictionary(locale)
     {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </Fragment>
   <Header {route} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     {project ? (
       <ProjectDetail {project} {projects} {locale} />
     ) : slug === 'projects' ? (

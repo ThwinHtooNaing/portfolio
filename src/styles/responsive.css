@@ -4,6 +4,10 @@
   line-height: 1.55;
 }
 @media (min-width: 1081px) {
+  /* Reserve the third line while the archive swaps from the system font. */
+  .listing .cardCopy p:lang(en) {
+    min-height: 3lh;
+  }
   .moreWork {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -39,13 +43,20 @@
     gap: 5%;
   }
 }
-@media (max-width: 1024px) {
+/* Switch at the same width with default text and sooner with enlarged type. */
+@container (max-width: 64rem) {
   .navlinks,
   .tools .git {
     display: none;
   }
   .mobile {
     display: block;
+  }
+  .appearance .popup {
+    max-width: min(75vw, 24rem);
+  }
+  .tools details:has(.globe) .popup {
+    max-width: min(60vw, 24rem);
   }
 }
 @media (max-width: 920px) {
@@ -224,7 +235,7 @@
     gap: var(--space-base);
   }
   .diagram li + li:before {
-    left: 50%;
+    inset-inline-start: 50%;
     height: 10px;
     top: -10px;
     border: 0;
@@ -259,6 +270,9 @@
   .tools {
     gap: 1px;
   }
+  header nav {
+    gap: var(--space-sm);
+  }
   .actions {
     gap: var(--space-sm);
   }
@@ -278,9 +292,28 @@
     gap: 4px;
   }
 }
-:dir(rtl) :is(.projectNav, .galleryControls, .textlink) :is(.arrow, .back) {
+@media (forced-colors: active) {
+  .navlinks a[aria-current]::after {
+    border-bottom: 3px solid LinkText;
+  }
+  .diagram li button {
+    border: 1px solid ButtonText;
+  }
+  .thumbs button[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+  .full span {
+    border: 2px solid LinkText;
+    background: Canvas;
+  }
+}
+:is(.projectNav, .galleryControls, .textlink):dir(rtl) :is(.arrow, .back) {
   scale: -1 1;
 }
-:dir(rtl) .intro {
-  direction: rtl;
+@media (min-width: 681px) {
+  .architecture:dir(rtl) .icon {
+    left: auto;
+    right: -16px;
+    transform: translate(50%, -50%) scaleX(-1);
+  }
 }

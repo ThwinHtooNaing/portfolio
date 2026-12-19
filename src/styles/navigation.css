@@ -18,6 +18,7 @@
   pointer-events: none;
 }
 .siteHeader {
+  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: var(--layer-header);
@@ -92,6 +93,7 @@ header nav {
 .brand,
 .foot .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0;
   min-height: var(--target);
@@ -134,6 +136,7 @@ h1 span {
   transform: scaleX(1);
 }
 .tools {
+  flex: none;
   margin-inline-start: auto;
   gap: 7px;
 }
@@ -152,6 +155,9 @@ summary::-webkit-details-marker {
 }
 .tools .chevron {
   width: 14px;
+}
+.tools b {
+  white-space: nowrap;
 }
 details {
   position: relative;
@@ -217,4 +223,37 @@ details {
 .popup [aria-current]:after,
 .popup [aria-pressed='true']:after {
   content: '✓';
+}
+.sceneMotion {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sceneMotion {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    min-height: var(--target);
+    border-top: var(--border);
+    padding: 6px 13px;
+    font-weight: 620;
+    cursor: pointer;
+  }
+  .sceneMotion input {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    margin: 0;
+    accent-color: var(--brand);
+  }
+}
+@media (scripting: none) {
+  .appearance button,
+  .appearance:not(:has(.sceneMotion)) {
+    display: none;
+  }
+}
+@media (scripting: none) and (prefers-reduced-motion: reduce) {
+  .appearance {
+    display: none;
+  }
 }

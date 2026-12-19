@@ -82,11 +82,68 @@ test('invalid or missing media and optional project fields', async () => {
       { slug: '../bad' },
       { media: [{ type: 'gallery', shots: [] }] },
       { repository: 'javascript:alert(1)' },
+      { repository: 'http://example.org/project' },
+      { repository: 'https://user@example.org/project' },
+      { articles: [{ title: 'Example', url: 'not a URL' }] },
       { media: [{ type: 'app', url: 'https://example.com' }] },
     ]) {
       assert.equal(projectSchema.safeParse({ ...minimal, ...invalid }).success, false)
     }
   }
+})
+test(
+  'localized fields accept registered subsets and reject misspelled locales',
+  { skip: !installed },
+  async () => {
+    const { projectSchema } = await import('../src/content/schema.ts')
+    const [project] = projects
+    const category = { en: 'Category', ja: '分類' }
+    assert.deepEqual(projectSchema.parse({ ...project, category }).category, category)
+    const typo = { en: 'English', jp: '日本語' }
+    for (const patch of [
+      { category: typo },
+      { summaries: typo },
+      { stories: { en: project.stories.en, jp: project.stories.en } },
+      { seo: { description: typo } },
+      { media: [{ type: 'gallery', shots: [['dashboard', typo]] }] },
+    ]) {
+      const result = projectSchema.safeParse({ ...project, ...patch })
+      assert.equal(result.success, false, Object.keys(patch)[0])
+      assert.match(result.error.message, /jp/)
+    }
+  },
+)
+test(
+  'media destinations are restricted to the approved providers',
+  { skip: !installed },
+  async () => {
+    const { projectSchema } = await import('../src/content/schema.ts')
+    const media = projects.flatMap((project) => project.media ?? [])
+    const video = media.find((item) => item.type === 'youtube')
+    const app = media.find((item) => item.type === 'app')
+    const accepts = (item) => projectSchema.safeParse({ ...projects[0], media: [item] }).success
+    assert.ok(accepts(video))
+    assert.ok(accepts(app))
+    for (const item of [
+      { ...video, embed: video.embed.replace('https:', 'http:') },
+      { ...video, embed: video.embed.replace('.com/', '.com.example.org/') },
+      { ...video, embed: video.embed.replace('/embed/', '/watch/') },
+      { ...video, embed: app.embed },
+      { ...video, url: 'https://example.org/' },
+      { ...app, embed: 'https://other.streamlit.app/?embed=true' },
+      { ...app, url: 'https://other.streamlit.app/' },
+    ]) {
+      assert.equal(accepts(item), false)
+    }
+  },
+)
+test('localized text stays inside the JSON-LD data block', () => {
+  const route = routes.find((item) => item.project && item.locale === 'ja')
+  const description = '説明 </script> & <text>'
+  const project = { ...route.project, seo: { description: { en: 'Summary', ja: description } } }
+  const { structuredData } = metadata({ ...route, project }, projects)
+  assert.doesNotMatch(structuredData, /</)
+  assert.equal(JSON.parse(structuredData).description, description)
 })
 test('structured metadata, localized alternates, offline assets and analytics', () => {
   assert.equal(readOutput('sitemap.xml'), sitemap(projects))

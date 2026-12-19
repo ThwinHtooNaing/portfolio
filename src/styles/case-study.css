@@ -81,6 +81,16 @@
 .flow h3 {
   margin-top: 0;
 }
+@media (scripting: none) {
+  .flow .choices,
+  .flow .diagram,
+  .langchoice {
+    display: none;
+  }
+  .flow noscript ol {
+    margin-block: var(--space-md);
+  }
+}
 .choices {
   flex-wrap: wrap;
   gap: 10px;
@@ -98,6 +108,14 @@
   color: var(--paper);
   border-color: var(--ink);
 }
+.choices button[aria-pressed='true'],
+.diagram [data-step][aria-pressed='true'] span {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.diagram [data-next] {
+  scroll-margin-bottom: var(--space-sm);
+}
 .diagram ol {
   display: flex;
   gap: var(--space-md);
@@ -114,7 +132,7 @@
 .diagram li + li:before {
   position: absolute;
   top: 50%;
-  left: -16px;
+  inset-inline-start: -16px;
   content: '';
   width: 16px;
   border-bottom: 2px dashed var(--outline);

@@ -399,7 +399,6 @@
   }
   @keyframes enter {
     from {
-      opacity: 0;
       transform: translateY(-5px);
     }
   }
@@ -420,5 +419,8 @@
 }
 
 .hero[data-paused] .steam path {
+  animation-play-state: paused;
+}
+.siteHeader:has(.sceneMotion :checked) ~ main .scene * {
   animation-play-state: paused;
 }

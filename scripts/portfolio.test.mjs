@@ -19,8 +19,11 @@ test('all public pages have one title, H1 and valid structured data', () => {
     assert.match(head, /name="description"/)
     const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
     assert.equal(new Set(ids).size, ids.length, path)
-    for (const m of head.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g))
-      JSON.parse(m[1])
+    const blocks = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    assert.equal(blocks.length, 1, path)
+    const data = JSON.parse(blocks[0][1])
+    assert.equal(data['@context'], 'https://schema.org', path)
+    assert.ok(data['@type'], path)
     for (const m of body.matchAll(/<img [^>]+>/g)) assert.match(m[0], /\balt="/)
   }
 })
@@ -75,6 +78,35 @@ test('language fallbacks point at English and stay out of the sitemap', () => {
     } else assert.ok(head.includes('hreflang="x-default"'))
   }
 })
+test('published alternates are reciprocal, use production URLs and match the sitemap', () => {
+  const published = new Map()
+  for (const [path, { head }] of pages) {
+    const url = origin + '/' + (path ? path + '/' : '')
+    assert.doesNotMatch(head, /localhost|127\.0\.0\.1|\.vercel\.app/i)
+    const links = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    if (head.includes('noindex,follow')) {
+      assert.equal(links.length, 0)
+      continue
+    }
+    assert.ok(head.includes('rel="canonical" href="' + url + '"'), path)
+    assert.ok(
+      links.some(([, , target]) => target === url),
+      path,
+    )
+    published.set(url, links)
+  }
+  const entries = [...readOutput('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)]
+  assert.deepEqual(entries.map(([, url]) => url).sort(), [...published.keys()].sort())
+  for (const [url, links] of published) {
+    for (const [, , target] of links) {
+      assert.ok(
+        published.get(target)?.some(([, , back]) => back === url),
+        url + ' → ' + target,
+      )
+    }
+  }
+})
+
 test('theme follows OS, respects manual override and handles blocked storage', () => {
   const js = pages.get('').head.match(/<script data-theme-init>([\s\S]*?)<\/script>/)[1]
   for (const [saved, pref, want] of [
@@ -85,8 +117,15 @@ test('theme follows OS, respects manual override and handles blocked storage', (
     [null, true, 'dark'],
   ]) {
     const dataset = {}
+    let tint = '#bfbcfc'
     runInNewContext(js, {
-      document: { documentElement: { dataset } },
+      document: {
+        documentElement: { dataset },
+        querySelector(selector) {
+          assert.equal(selector, 'meta[name="theme-color"]')
+          return { setAttribute: (_, value) => (tint = value) }
+        },
+      },
       localStorage: {
         getItem() {
           if (saved === null) throw Error()
@@ -96,6 +135,7 @@ test('theme follows OS, respects manual override and handles blocked storage', (
       matchMedia: () => ({ matches: pref }),
     })
     assert.equal(dataset.theme, want)
+    assert.equal(tint, want === 'dark' ? '#141432' : '#bfbcfc')
   }
 })
 test('all case studies have labeled paths and complete step descriptions', () => {
@@ -155,7 +195,10 @@ test('cards defer embeds, detail pages provide previews and both retain fallback
 })
 
 test('all current stack labels have local icons and the hero keeps its steam', () => {
-  for (const tag of [...skillSets.flat(), ...projects.flatMap((p) => p.tags)]) {
+  for (const tag of [
+    ...skillSets.flatMap((group) => group.items),
+    ...projects.flatMap((p) => p.tags),
+  ]) {
     assert.ok(existsSync(join('public/assets/tech', techIcons[tag] + '.svg')), tag)
   }
   const home = pages.get('').body

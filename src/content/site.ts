@@ -4,13 +4,25 @@ export const tabTitle = (page?: string) => (page ? page + ' | ' : '') + 'Thwin H
 export const github = 'https://github.com/ThwinHtooNaing'
 export const linkedin = 'https://www.linkedin.com/in/thwin-htoo-naing-a5075b17b/'
 export const skillSets = [
-  ['Java', 'Spring Boot', 'Spring Security', 'JPA', 'Python'],
-  ['MySQL', 'SQL', 'Cloudflare R2', 'Linux'],
-  ['Flutter', 'Dart', 'JavaScript', 'React', 'Next.js', 'CSS Modules', 'Thymeleaf', 'Streamlit'],
-  ['JUnit', 'Mockito', 'Maven', 'Git'],
-]
+  { key: 'backend', items: ['Java', 'Spring Boot', 'Spring Security', 'JPA', 'Python'] },
+  { key: 'data', items: ['MySQL', 'SQL', 'Cloudflare R2', 'Linux'] },
+  {
+    key: 'web',
+    items: [
+      'Flutter',
+      'Dart',
+      'JavaScript',
+      'React',
+      'Next.js',
+      'CSS Modules',
+      'Thymeleaf',
+      'Streamlit',
+    ],
+  },
+  { key: 'testing', items: ['JUnit', 'Mockito', 'Maven', 'Git'] },
+] as const
 
-export const techIcons: Record<string, string> = {
+export const techIcons: Partial<Record<string, string>> = {
   'Next.js': 'nextjs',
   React: 'react',
   'CSS Modules': 'cssmodules',

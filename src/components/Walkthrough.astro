@@ -1,6 +1,7 @@
 ---
 import type { Story } from '../content/schema.ts'
 import { dictionary, type Locale } from '../i18n/index.ts'
+import { formatNumber } from '../i18n/format.ts'
 import Icon from './Icon.astro'
 interface Props {
   locale: Locale
@@ -30,7 +31,7 @@ const t = dictionary(locale)
               data-step={step}
               data-desc={description}
             >
-              <span>{String(step + 1).padStart(2, '0')}</span>
+              <span>{formatNumber(locale, step + 1, { minimumIntegerDigits: 2 })}</span>
               {node}
             </button>
           </li>
@@ -54,7 +55,12 @@ const t = dictionary(locale)
       <button class="textlink" type="button" data-next>
         {t.next} <Icon name="arrow" />
       </button>
-      <noscript>
+    </div>
+  ))}
+  <noscript>
+    {flows.map(([name, nodes]) => (
+      <Fragment>
+        <strong>{name}</strong>
         <ol>
           {nodes.map(([node, description]) => (
             <li>
@@ -62,7 +68,7 @@ const t = dictionary(locale)
             </li>
           ))}
         </ol>
-      </noscript>
-    </div>
-  ))}
+      </Fragment>
+    ))}
+  </noscript>
 </section>

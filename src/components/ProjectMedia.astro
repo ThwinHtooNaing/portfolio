@@ -1,10 +1,11 @@
 ---
 import type { Project } from '../content/schema.ts'
-import { dictionary, type Locale } from '../i18n/index.ts'
+import { dictionary, href, type Locale } from '../i18n/index.ts'
+import { projectPath } from '../routes.ts'
 import Icon from './Icon.astro'
 import MediaPreview from './MediaPreview.astro'
 interface Props {
-  project: Pick<Project, 'name' | 'media'>
+  project: Project
   locale: Locale
   card?: boolean
 }
@@ -33,6 +34,11 @@ const labels = { youtube: t.demo, app: t.preview, gallery: t.gallery }
           </form>
         </div>
         <MediaPreview {media} {locale} {title} {card} />
+        {media.type !== 'gallery' && (
+          <a class="textlink" href={href(locale, projectPath(project)) + '#case-study'}>
+            {t.read} <Icon name="arrow" />
+          </a>
+        )}
       </dialog>
     </Fragment>
   ) : (

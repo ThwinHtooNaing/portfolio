@@ -2,6 +2,10 @@
 import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
+// This standalone generator only reads a local PNG. Keep other native loaders disabled.
+sharp.block({ operation: ['VipsForeignLoad'] })
+sharp.unblock({ operation: ['VipsForeignLoadPngFile'] })
+
 const { data, info } = await sharp('public/developer-avatar.png')
   .raw()
   .toBuffer({ resolveWithObject: true })

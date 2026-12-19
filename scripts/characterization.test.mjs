@@ -18,13 +18,10 @@ test('public routes, existing anchors, featured identities and document titles',
   for (const route of routes) {
     const { head, body } = page(route)
     const project = projects.find((p) => route.slug === 'projects/' + p.slug)
-    assert.ok(
-      head.includes(
-        '<title>' +
-          tabTitle(route.slug === 'projects' ? dictionary(route.locale).projects : project?.name) +
-          '</title>',
-      ),
-    )
+    const t = dictionary(route.locale)
+    const expected = route.slug === 'projects' ? t.projects : project?.name
+    const label = project && route.locale !== 'en' ? expected + ' · ' + t.detail : expected
+    assert.ok(head.includes('<title>' + tabTitle(label) + '</title>'), route.path)
     assert.match(body, /class="skip" href="#main"/)
     assert.match(body, /class="mobile"/)
     for (const locale of locales) {
@@ -40,6 +37,38 @@ test('public routes, existing anchors, featured identities and document titles',
       assert.match(body, /aria-live="polite"/)
       assert.equal(body.includes('class="notice"'), !project.stories[route.locale])
     }
+  }
+})
+
+test('brand and language names start with their visible labels on every page', () => {
+  for (const route of routes) {
+    const { body } = page(route)
+    const brands = [...body.matchAll(/<a class="brand"[^>]*aria-label="([^"]+)"/g)]
+    assert.equal(brands.length, 2, route.path)
+    for (const [, name] of brands) {
+      assert.ok(name.startsWith('thn.'), name)
+      assert.ok(name.includes(dictionary(route.locale).home), name)
+    }
+    const code = route.locale.toUpperCase()
+    assert.ok(
+      body.includes('<summary aria-label="' + code + ' · ' + dictionary(route.locale).language),
+      route.path,
+    )
+  }
+})
+
+test('home tabs keep the requested name and localized project tabs are distinct', () => {
+  const titles = new Set()
+  for (const route of routes) {
+    const { head } = page(route)
+    const title = head.match(/<title>([^<]+)<\/title>/)?.[1]
+    if (!route.slug) {
+      assert.equal(title, 'Thwin H. Naing')
+      continue
+    }
+    assert.ok(title?.endsWith(' | Thwin H. Naing'), route.path)
+    assert.ok(!titles.has(title), title)
+    titles.add(title)
   }
 })
 

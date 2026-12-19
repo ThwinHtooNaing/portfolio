@@ -7,6 +7,11 @@ interface Props {
 const { locale } = Astro.props
 ---
 
-<a class="brand" href={href(locale)} aria-label={owner + ' · ' + dictionary(locale).home} lang="en">
+<a
+  class="brand"
+  href={href(locale)}
+  aria-label={'thn. · ' + owner + ' · ' + dictionary(locale).home}
+  dir="ltr"
+>
   thn<span>.</span>
 </a>

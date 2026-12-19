@@ -11,10 +11,12 @@ interface Props {
 const { route } = Astro.props
 const { locale, slug } = route
 const t = dictionary(locale)
+const code = locale.toUpperCase()
 const modes = ['system', 'light', 'dark'] as const
 ---
 
-<a class="skip" href="#main">
+<!-- Keep the bypass route in the tab sequence even when WebKit skips plain links. -->
+<a class="skip" href="#main" tabindex="0">
   {t.skip}
 </a>
 <span id="top" aria-hidden="true"></span>
@@ -29,9 +31,9 @@ const modes = ['system', 'light', 'dark'] as const
         <Icon name="github" />
       </a>
       <details>
-        <summary aria-label={t.language + ' · ' + languages[locale].name}>
+        <summary aria-label={code + ' · ' + t.language + ' · ' + languages[locale].name}>
           <Icon name="globe" />
-          <b>{locale.toUpperCase()}</b>
+          <b>{code}</b>
           <Icon name="chevron" />
         </summary>
         <div class="popup">
@@ -47,7 +49,7 @@ const modes = ['system', 'light', 'dark'] as const
           ))}
         </div>
       </details>
-      <details>
+      <details class="appearance">
         <summary class="theme" aria-label={t.theme}>
           <Icon name="sun" />
           <Icon name="moon" />
@@ -58,10 +60,16 @@ const modes = ['system', 'light', 'dark'] as const
               {t[mode]}
             </button>
           ))}
+          {!slug && (
+            <label class="sceneMotion">
+              <input type="checkbox" />
+              {t.pauseScene}
+            </label>
+          )}
         </div>
       </details>
       <details class="mobile">
-        <summary aria-expanded="false" aria-label={t.menu}>
+        <summary aria-label={t.menu}>
           <Icon name="menu" />
         </summary>
         <div class="popup">

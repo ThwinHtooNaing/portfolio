@@ -31,6 +31,9 @@ const { locale = defaultLocale } = Astro.props
               ? 'dark'
               : 'light'
             : mode
+        if (root.dataset.theme === 'dark') {
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141432')
+        }
       }
     </script>
     <link rel="stylesheet" href="/portfolio.css" />

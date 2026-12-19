@@ -37,7 +37,9 @@ export function metadata(route: Route, projects: Project[]) {
     : listing
       ? t.all
       : t.jobTitle
-  const title = tabTitle(listing ? t.projects : project?.name)
+  const projectTitle =
+    project && locale !== defaultLocale ? project.name + ' · ' + t.detail : project?.name
+  const title = tabTitle(listing ? t.projects : projectTitle)
   const data = project
     ? {
         '@type': 'SoftwareSourceCode',

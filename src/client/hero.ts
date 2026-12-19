@@ -1,13 +1,14 @@
 export function heroMotion() {
   const hero = document.querySelector<HTMLElement>('.hero')
   if (!hero) return
+  const pauseScene = document.querySelector<HTMLInputElement>('.sceneMotion input')
   const motion = matchMedia(
     '(prefers-reduced-motion: no-preference) and (hover:hover) and (min-width:921px)',
   )
   const reset = () =>
     ['--tilt', '--dx', '--dy', '--drift'].forEach((key) => hero.style.removeProperty(key))
   hero.addEventListener('pointermove', (event) => {
-    if (!motion.matches || hero.hasAttribute('data-paused')) return
+    if (!motion.matches || pauseScene?.checked || hero.hasAttribute('data-paused')) return
     const rect = hero.getBoundingClientRect()
     const x = (event.clientX - rect.left) / rect.width - 0.5
     const y = (event.clientY - rect.top) / rect.height - 0.5
@@ -17,6 +18,7 @@ export function heroMotion() {
     hero.style.setProperty('--dy', y * 32 + 'px')
   })
   hero.addEventListener('pointerleave', reset)
+  pauseScene?.addEventListener('change', reset)
   motion.addEventListener?.('change', reset)
   if (!('IntersectionObserver' in window)) return
   let visible = true

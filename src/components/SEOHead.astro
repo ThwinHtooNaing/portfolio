@@ -9,7 +9,7 @@ const { meta } = Astro.props
 
 <title>{meta.title}</title>
 <meta name="description" content={meta.description} />
-<meta name="theme-color" content="#bcbafb" />
+<meta name="theme-color" content="#bfbcfc" />
 <link rel="canonical" href={meta.canonical} />
 {meta.alternates.length ? (
   meta.alternates.map(({ lang, url }) => <link rel="alternate" hreflang={lang} href={url} />)

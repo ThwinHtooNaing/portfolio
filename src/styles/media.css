@@ -157,3 +157,13 @@ html:has(dialog[open]) {
 .thumbs button[aria-pressed='true'] {
   border-color: var(--brand);
 }
+@media (scripting: none) {
+  .galleryControls,
+  .thumbs {
+    display: none;
+  }
+  .gallery noscript {
+    display: grid;
+    justify-items: start;
+  }
+}

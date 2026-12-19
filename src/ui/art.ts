@@ -16,7 +16,6 @@ const icons = {
   sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
   moon: 'M21.5 13.4A9.5 9.5 0 0 1 10.6 2.5 9.6 9.6 0 1 0 21.5 13.4Z',
   chevron: 'm6 9 6 6 6-6',
-  code: 'm7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
   github:
     'M9 21.5v-3.3c-4.5 1.4-4.5-2-6-2.5M15 21.5V18a3.5 3.5 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7a5.3 5.3 0 0 0-1.4-3.6c.4-1.2.3-2.4-.1-3.4-1 0-2.6.5-4.2 1.7a15 15 0 0 0-6.2 0C7.3 1.9 5.7 1.4 4.7 1.4c-.4 1-.5 2.2-.1 3.4a5.3 5.3 0 0 0-1.4 3.6c0 5.4 3.5 6.6 6.8 7A3.5 3.5 0 0 0 9 18v3.5',
 }
@@ -59,8 +58,8 @@ const covers = {
   translation: `<rect x="87" y="36" width="128" height="101" rx="22" fill="#7752b3"/><rect x="183" y="88" width="130" height="92" rx="22" fill="#e46e65"/><g fill="white" font-size="62" font-family="system-ui" font-weight="bold"><text x="124" y="105">ก</text><text x="225" y="156">A</text></g>`,
   cinema: cinema,
 }
-export function artwork(cover: Project['cover'] = 'files', assets = '/assets/') {
+export function artwork(cover: Project['cover'] = 'files') {
   if (cover === 'clinic')
-    return `<div class="art art-clinic"><img src="${assets}dashboard.webp" alt="" width="1520" height="801"></div>`
+    return `<div class="art art-clinic"><img src="/assets/dashboard.webp" alt="" width="1520" height="801"></div>`
   return `<div class="art art-${cover}"><svg aria-hidden="true" viewBox="0 0 400 210"><ellipse cx="205" cy="179" rx="120" ry="9" fill="#563771" opacity=".12"/><g fill="#fff"><path d="M315 34q2 16 15 17q-13 2-15 17q-2-15-15-17q13-1 15-17ZM75 117q2 12 12 14q-10 2-12 14q-2-12-12-14q10-2 12-14Z"/><circle cx="98" cy="57" r="4"/><circle cx="333" cy="122" r="5"/></g>${covers[cover]}</svg></div>`
 }

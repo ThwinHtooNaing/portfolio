@@ -48,9 +48,9 @@ const otherProjects = projects.filter((project) => !project.featured)
     <p>{t.aboutMore}</p>
   </div>
   <dl id="skills">
-    {skillSets.map((items, index) => (
+    {skillSets.map(({ key, items }) => (
       <div>
-        <dt>{t.skills[index]}</dt>
+        <dt>{t.skills[key]}</dt>
         <dd>
           <Technologies {items} skills />
         </dd>

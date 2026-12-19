@@ -3,7 +3,12 @@ import { locales } from '../i18n/index.ts'
 
 const text = z.string().trim().min(1)
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-const link = z.url({ protocol: /^https?$/ })
+const link = z.url({ protocol: /^https$/, abort: true }).refine((value) => {
+  const { username, password } = new URL(value)
+  return !username && !password
+}, 'Public links must not contain credentials')
+// Streamlit subdomains are independently controlled. Approve each app explicitly.
+const translator = 'https://bayesian-stastictical-thwin.streamlit.app/'
 const notes = z.array(z.tuple([text, text])).min(1)
 const step = z.tuple([text, text.min(5), z.literal('seats').optional()])
 const story = z.strictObject({
@@ -18,10 +23,23 @@ const story = z.strictObject({
   flows: z.array(z.tuple([text, z.array(step).min(3)])).min(1),
 })
 function localized<T extends z.ZodType>(value: T) {
-  return z.intersection(z.object({ en: value }), z.partialRecord(z.enum(locales), value))
+  // Zod reconciles unknown keys across an intersection. A stripping object here
+  // would silently discard typos that the locale record also rejects.
+  return z.intersection(z.strictObject({ en: value }), z.partialRecord(z.enum(locales), value))
 }
 const media = z.discriminatedUnion('type', [
-  z.strictObject({ type: z.enum(['youtube', 'app']), url: link, embed: link }),
+  z.strictObject({
+    type: z.literal('youtube'),
+    url: link.regex(
+      /^https:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/watch\?v=)[\w-]+(?:[?&#].*)?$/,
+    ),
+    embed: link.regex(/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+(?:\?.*)?$/),
+  }),
+  z.strictObject({
+    type: z.literal('app'),
+    url: z.literal(translator),
+    embed: z.literal(translator + '?embed=true'),
+  }),
   z.strictObject({
     type: z.literal('gallery'),
     shots: z.array(z.tuple([slug, localized(text)])).min(1),

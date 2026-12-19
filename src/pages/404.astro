@@ -3,12 +3,17 @@ import { tabTitle } from '../content/site.ts'
 import Document from '../layouts/Document.astro'
 import { dictionary, locales, languages, href } from '../i18n/index.ts'
 const { errors } = dictionary()
-const messages = locales.map((locale) => ({
-  locale,
-  href: href(locale),
-  dir: languages[locale].dir,
-  ...dictionary(locale).errors,
-}))
+const messages = locales.map((locale) => {
+  const { notFound, backHome } = dictionary(locale).errors
+  return {
+    locale,
+    href: href(locale),
+    dir: languages[locale].dir,
+    title: tabTitle(notFound),
+    notFound,
+    backHome,
+  }
+})
 ---
 
 <Document>
@@ -28,6 +33,7 @@ const messages = locales.map((locale) => ({
     if (match) {
       document.documentElement.lang = match.locale
       document.documentElement.dir = match.dir
+      document.title = match.title
       document.querySelector('h1').textContent = match.notFound
       const link = document.querySelector('main a')
       link.textContent = match.backHome

@@ -14,14 +14,14 @@ const t = dictionary(Astro.props.locale)
   <div class="wrap intro">
     <div class="hello">{t.intro}</div>
     <!-- prettier-ignore -->
-    <h1 lang="en">{owner}<span>.</span></h1>
+    <h1 lang="en" dir="ltr">{owner}<span>.</span></h1>
     <p class="role">{t.role}</p>
     <p class="bio">{t.bio}</p>
     <div class="actions">
-      <a class="btn primary" href="#projects">
+      <a class="btn primary" href="#projects" tabindex="0">
         {t.explore} <Icon name="down" />
       </a>
-      <a class="btn secondary" href="/assets/Thwin-Htoo-Naing-CV.pdf" download>
+      <a class="btn secondary" href="/assets/Thwin-Htoo-Naing-CV.pdf" download tabindex="0">
         <Icon name="download" /> {t.cv}
       </a>
     </div>

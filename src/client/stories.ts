@@ -34,7 +34,10 @@ function walkthrough(panel: HTMLElement) {
     description.textContent = steps[index].dataset.desc ?? ''
   }
   steps.forEach((step, position) => step.addEventListener('click', () => show(position)))
-  panel
-    .querySelector('[data-next]')
-    ?.addEventListener('click', () => show((index + 1) % steps.length))
+  const next = panel.querySelector('[data-next]')
+  next?.addEventListener('click', () => {
+    show((index + 1) % steps.length)
+    // An example or a longer description can push the focused control offscreen.
+    next.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  })
 }

@@ -50,7 +50,7 @@ const available = locales.filter((lang) => project.stories[lang])
       )}
     </div>
   </div>
-  <div class="column">
+  <div class="column" id="case-study" tabindex="-1">
     {locale !== selected && <p class="notice">{t.fallback}</p>}
     {available.length > 1 && (
       <div class="choices langchoice">

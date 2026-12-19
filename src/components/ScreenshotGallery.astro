@@ -1,5 +1,6 @@
 ---
 import { dictionary, localize, type Locale } from '../i18n/index.ts'
+import { formatNumber } from '../i18n/format.ts'
 import type { ProjectMedia } from '../content/schema.ts'
 import Icon from './Icon.astro'
 interface Props {
@@ -25,7 +26,10 @@ const url = '/assets/' + first + '.webp'
       <Icon name="back" />
     </button>
     <strong aria-live="polite" aria-atomic="true">
-      1 / {shots.length} · {localize(caption, locale)}
+      <bdi dir="ltr">
+        {formatNumber(locale, 1)} / {formatNumber(locale, shots.length)}
+      </bdi>
+      · {localize(caption, locale)}
     </strong>
     <button type="button" aria-label={t.next} data-move="1">
       <Icon name="arrow" />
@@ -43,4 +47,11 @@ const url = '/assets/' + first + '.webp'
       </button>
     ))}
   </div>
+  <noscript>
+    {shots.map(([file, name]) => (
+      <a class="textlink" href={'/assets/' + file + '.webp'}>
+        {localize(name, locale)}
+      </a>
+    ))}
+  </noscript>
 </section>
