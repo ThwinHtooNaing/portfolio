@@ -1,13 +1,13 @@
 # Thwin Htoo Naing · Portfolio
 
-A static Astro 6 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The configured canonical host is [thwinhtoonaing.me](https://thwinhtoonaing.me).
+A static Astro 7 site with English, Japanese and Thai interfaces, interactive case studies and an original animated landscape. The default language is English. The configured canonical host is [thwinhtoonaing.me](https://thwinhtoonaing.me).
 
 ## Development
 
 Use Node 24.13 or newer. From the project root, run the following commands. In Windows PowerShell use `npm.cmd` if scripts are restricted.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -29,7 +29,7 @@ Run `npm run validate`, `npm run offline` and `npm run test:browser` in order fo
 
 ### Portable preview
 
-The portable export uses relative file links, system fonts, classic JavaScript and no analytics. It copies assets from `public/`. With dependencies installed it renders the current sources through Astro. A fresh checkout with Node alone can still run `npm test` and `npm run offline` using `scripts/portable-pages.json.br`, a compressed set of generated text files. That mode checks the saved output and skips the Zod parser. It cannot compile subsequent template changes. Regenerate the snapshot with dependencies installed before sharing a revised portable build. External players still need a network connection.
+The portable export uses relative file links, system fonts, classic JavaScript and no analytics. It copies assets from `public/`. With dependencies installed it renders the current sources through Astro. A fresh checkout with Node alone can still run `npm test` and `npm run offline` using `scripts/portable-pages.json.br`, a compressed set of generated text files. That mode checks the saved output and skips checks requiring Zod or SVGO. It cannot compile subsequent template changes. Regenerate the snapshot with dependencies installed before sharing a revised portable build. External players still need a network connection.
 
 ## Architecture
 
@@ -114,4 +114,4 @@ For an authorized deployment, use Vercel’s Astro preset with Node 24, `npm ci`
 
 Before release, confirm that the canonical host serves the site directly, the secondary host redirects to it and slashless page URLs redirect to the matching trailing-slash URLs. Check the resolved Node version in the build log because the package engine range also permits newer majors.
 
-See the [migration record](docs/audit.md) and the [production readiness audit](docs/production-readiness-audit.md) for test results, release checks and rollback steps.
+See the [original migration record](docs/audit.md), [production readiness audit](docs/production-readiness-audit.md) and [Astro 7 migration](docs/astro-7-migration.md) for test results, dependency overrides, release checks and rollback steps.

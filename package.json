@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
-    "astro": "^6.0.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.6",
@@ -35,12 +35,16 @@
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
-    "esbuild": "^0.27.7"
+    "esbuild": "^0.28.2"
   },
   "overrides": {
-    "@astrojs/language-server": "2.16.16"
+    "@astrojs/language-server": "2.16.16",
+    "svgo@4.1.0": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   }
 }

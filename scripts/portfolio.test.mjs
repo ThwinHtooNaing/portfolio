@@ -177,6 +177,8 @@ test('cards defer embeds, detail pages provide previews and both retain fallback
       for (const item of project.media ?? []) {
         if (item.type === 'gallery') {
           for (const markup of [body, detail]) {
+            // Keep the initial caption spaced like the client-rendered caption.
+            assert.match(markup, /<\/bdi>\s+·\s+/, route.path)
             for (const [file, name] of item.shots) {
               assert.ok(markup.includes('src="/assets/' + file + '.webp"'))
               assert.ok(markup.includes('aria-label="' + localize(name, route.locale) + '"'))

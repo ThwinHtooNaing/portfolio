@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
 import { dictionary, href, localize, resolveLocale, locales } from '../src/i18n/index.ts'
 import { formatNumber, formatDate, plural } from '../src/i18n/format.ts'
 import {
@@ -135,6 +136,23 @@ test(
     ]) {
       assert.equal(accepts(item), false)
     }
+  },
+)
+test(
+  'Astro SVG optimization applies child, attribute and negation selectors',
+  { skip: !installed },
+  () => {
+    // Exercise the SVG toolchain covered by the scoped security overrides.
+    const fromAstro = createRequire(import.meta.resolve('astro'))
+    const { optimize } = fromAstro('svgo')
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg">
+    <style>g > .hit {fill:blue} circle[data-v="1"] {stroke:red} path:not(.hit) {fill:orange}</style>
+    <g><circle class="hit" data-v="1" r="30"/><path d="M0 0L1 1"/></g>
+  </svg>`
+    const { data } = optimize(svg, { plugins: ['inlineStyles'] })
+    assert.match(data, /<circle[^>]*style="[^"]*fill:blue/)
+    assert.match(data, /<circle[^>]*style="[^"]*stroke:red/)
+    assert.match(data, /<path[^>]*style="[^"]*fill:orange/)
   },
 )
 test('localized text stays inside the JSON-LD data block', () => {
