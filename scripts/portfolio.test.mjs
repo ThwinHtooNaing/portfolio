@@ -271,20 +271,27 @@ test('primary navigation keeps the locale and separates the archive from feature
 })
 
 test('every locale has the same static avatar icons and the ICO embeds the tab PNGs', () => {
-  for (const { head } of pages.values()) {
+  const notFound = { head: readOutput('404.html').split('</head>')[0] }
+  for (const { head } of [...pages.values(), notFound]) {
     assert.doesNotMatch(head, /mark\.svg/)
+    const searchIcons = head.match(/<link\b[^>]*href="\/favicon-96x96\.png"[^>]*>/g)
+    assert.equal(searchIcons?.length, 1)
+    assert.match(searchIcons[0], /rel="icon"/)
+    assert.match(searchIcons[0], /type="image\/png"/)
+    assert.match(searchIcons[0], /sizes="96x96"/)
+    assert.doesNotMatch(searchIcons[0], /data-avatar/)
     assert.match(head, /rel="icon"[^>]*href="\/favicon\.ico"/)
     assert.match(head, /rel="apple-touch-icon"[^>]*href="\/favicon-180x180\.png"/)
     for (const size of [16, 32, 48])
       assert.ok(head.includes('href="/favicon-' + size + 'x' + size + '.png"'))
   }
-  for (const [i, size] of [16, 32, 48, 180].entries()) {
+  for (const [i, size] of [16, 32, 48, 96, 180].entries()) {
     const base = 'public/favicon-' + size + 'x' + size
     const png = readFileSync(base + '.png')
     assert.equal(png.readUInt32BE(16), size)
     assert.equal(png.readUInt32BE(20), size)
     assert.equal(png[25], 6) // RGBA
-    if (size === 180) continue
+    if (size === 96 || size === 180) continue
     for (const suffix of ['', '-half', '-closed']) {
       const ico = readFileSync('public/favicon' + suffix + '.ico')
       assert.deepEqual([...ico.subarray(0, 6)], [0, 0, 1, 0, 3, 0])
@@ -316,7 +323,10 @@ test('favicon blinks only during loading and restores the open eyes on completio
   })
   const icon = link(open),
     ico = link('../favicon.ico')
-  document.querySelectorAll = () => [icon, ico]
+  document.querySelectorAll = (selector) => {
+    assert.equal(selector, 'link[data-avatar]')
+    return [icon, ico]
+  }
   window.navigation = new EventTarget()
   window.matchMedia = () => motion
   motion.matches = true

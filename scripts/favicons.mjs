@@ -11,7 +11,7 @@ const { data, info } = await sharp('public/developer-avatar.png')
   .toBuffer({ resolveWithObject: true })
 const raw = { width: info.width, height: info.height, channels: info.channels }
 const eyes = [475, 757]
-const sizes = [16, 32, 48]
+const animatedSizes = [16, 32, 48]
 
 // Sample the original eye pixels progressively closer to the lower lid.
 // The surrounding skin, including the eyebrows and cheeks, stays in place.
@@ -33,7 +33,7 @@ function blink(openness) {
 const half = blink(0.55),
   closed = blink(0.21)
 const icons = { '': [], '-half': [], '-closed': [] }
-for (const size of [...sizes, 180]) {
+for (const size of [...animatedSizes, 96, 180]) {
   // Align the eyes to the pixel grid in the smallest tab icon.
   const [left, top, width] = size === 16 ? [45, 29, 1196] : [26, 24, 1200]
   const scale = size / width
@@ -50,7 +50,7 @@ for (const size of [...sizes, 180]) {
   const png = await encode(open)
   const path = 'public/favicon-' + size + 'x' + size
   await writeFile(path + '.png', png)
-  if (size === 180) continue
+  if (!animatedSizes.includes(size)) continue
   icons[''].push(png)
   for (const [name, frame] of [
     ['half', half],
@@ -85,7 +85,7 @@ for (const [suffix, images] of Object.entries(icons)) {
   let offset = directory.length
   for (const [i, png] of images.entries()) {
     const entry = 6 + 16 * i
-    directory[entry] = directory[entry + 1] = sizes[i]
+    directory[entry] = directory[entry + 1] = animatedSizes[i]
     directory.writeUInt16LE(1, entry + 4)
     directory.writeUInt16LE(32, entry + 6)
     directory.writeUInt32LE(png.length, entry + 8)
